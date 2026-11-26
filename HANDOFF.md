@@ -144,7 +144,7 @@ powershell -ExecutionPolicy Bypass -File deploy\push-gitee.ps1              # Gi
 
 ## 十一、2026-11-25 下午（最新，优先读）
 
-- **0.4.4 已发布**：PyPI 上传 `2026-11-25T05:24:27Z`（本地 13:24），tag `v0.4.4` 打在 `fccdec3` 并已推 GitHub/Gitee；`main`/`master` 均已推（Gitee 到 `51c1c67`）。**GitHub 侧 28 个文档提交已于 2026-11-26 11:06 推送完成（`fccdec3..3d1ed5f`，`-ForcePin` 一次成功，固定 IP `140.82.113.3`），沙箱 `ls-remote` 独立复核 `origin/main` = `3d1ed5f`。Gitee 仍停在 `51c1c67`，落后 27 个提交、可快进，待推。** 发布记录见 `docs/发布记录.md`「0.4.4」。
+- **0.4.4 已发布**：PyPI 上传 `2026-11-25T05:24:27Z`（本地 13:24），tag `v0.4.4` 打在 `fccdec3` 并已推 GitHub/Gitee；`main`/`master` 均已推（Gitee 到 `51c1c67`）。**GitHub 侧 28 个文档提交已于 2026-11-26 11:06 推送完成（`fccdec3..3d1ed5f`，`-ForcePin` 一次成功，固定 IP `140.82.113.3`），沙箱 `ls-remote` 独立复核 `origin/main` = `3d1ed5f`。**Gitee 已于 2026-11-26 11:12 推至 `95ecfce`**（`51c1c67..95ecfce` 快进、无 force；令牌从凭据库读、走 URL，沙箱内即可完成；已用 `ls-remote` 复核）。**两端现齐于 `95ecfce`。** 发布记录见 `docs/发布记录.md`「0.4.4」。
 - **A 清单（内部事务清场）已完成**：台账纠正（T15 改已解决、C08 换实测结论、第二个 `P09` 改 `P10`）、工作计划重写、三个零散决策（ModelScope 销项、Gitee 头像并入 `P07`、Coze 简介按页面回写）、0.4.4 发版。
 - **脚本补齐两处**：`push-github.ps1` 新增 `-Tag`（复用筛 IP/固定/还原流程，复核比 **tag 对象 sha**，不是 HEAD）；`推送标签.cmd` 去掉硬编码 `v0.3.9`。两项均真实跑通（`e7b9442` 标签对象比对正确）。
 - **P08 已收口**：域名与 ICP 备案按 `docs/决策记录-域名与备案.md` **条件触发、不启动**；**豆包渠道已下线**（扣子→豆包渠道），远程技能实测取消；文章不设 KPI。今日实测 Bing 收录 15/71、`ask.html`/`about.html` 未收录、IndexNow 已提交 71 条（`status=202`）——这三条属「盒子」层面观察，不改变上述裁定。
