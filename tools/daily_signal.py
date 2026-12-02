@@ -16,6 +16,7 @@
 """
 import argparse
 import json
+import os
 import re
 import socket
 import sys
@@ -29,7 +30,27 @@ ROOT = Path(__file__).resolve().parent.parent
 
 PUB = "https://mcai-mcp-public-338698-11-1316838521.sh.run.tcloudbase.com"
 TOK = "https://mcai-mcp-gitee-338698-11-1316838521.sh.run.tcloudbase.com"
-TOKEN = "wmRJDHezXcON_8-JxRp4E8ex-wRuGZx1"
+
+# 用量接口的 Bearer 令牌：**不入库**。
+# 2026-12-02 处置 GitHub issue #1：旧令牌曾硬编码在本文件（11-18 起公开），已改为
+# 「环境变量 MCAI_USAGE_TOKEN → 凭据库文件」两级读取；旧令牌须在 CloudBase 侧吊销。
+USAGE_TOKEN_FILE = Path(
+    r"E:\th\元意识\元意识运营\Mcai-Agent\mcai-knowledge\MCP用量令牌.txt"
+)
+
+
+def _read_usage_token() -> str:
+    tok = os.environ.get("MCAI_USAGE_TOKEN", "").strip()
+    if tok:
+        return tok
+    try:
+        return USAGE_TOKEN_FILE.read_text(encoding="utf-8").strip()
+    except Exception:
+        return ""
+
+
+TOKEN = _read_usage_token()
+
 SIGNALS = ROOT / "data" / "signals.jsonl"
 CACHE = ROOT / "data" / "signal_last.json"
 
@@ -238,6 +259,9 @@ def _last_total(instance: str) -> int:
 
 
 def record_usage():
+    if not TOKEN:
+        print("计数快照：未配置用量令牌（MCAI_USAGE_TOKEN），跳过")
+        return
     rows = []
     for name, base in (("public", PUB), ("gitee", TOK)):
         try:
@@ -281,7 +305,8 @@ def main(argv=None):
         ("MCP 公开", lambda: check_mcp_health("公开", PUB)),
         ("MCP 令牌", lambda: check_mcp_health("令牌", TOK)),
         ("调用 公开", lambda: check_usage("公开", PUB, None)),
-        ("调用 令牌", lambda: check_usage("令牌", TOK, {"Authorization": "Bearer " + TOKEN})),
+        ("调用 令牌", lambda: check_usage("令牌", TOK, {"Authorization": "Bearer " + TOKEN})
+         if TOKEN else ("调用 令牌：未配置 MCAI_USAGE_TOKEN，跳过", False, None)),
         ("PyPI", lambda: check_pypi(lv)),
         ("注册表", lambda: check_registry(lv)),
         ("Glama", lambda: check_glama(lv)),
