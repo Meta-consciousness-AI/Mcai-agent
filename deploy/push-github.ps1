@@ -196,6 +196,22 @@ function Undo-Pin([string]$backup) {
     ipconfig /flushdns | Out-Null
 }
 
+function Remove-HostsBackup([string]$backup) {
+    # 收尾：只删本次自己建的那一份（$backup 的确切路径），绝不用 hosts.bak-* 通配符——
+    # 同一目录可能还有别的窗口正在用的备份，误删一次就是事故。
+    # 失败只打一行警告（含完整路径），不改退出码、不抛错：删备份只是收尾，不该改变推送结果。
+    if (-not $backup) { return $false }
+    if (-not (Test-Path -LiteralPath $backup)) { return $true }
+    try {
+        Remove-Item -LiteralPath $backup -Force -ErrorAction Stop
+    }
+    catch {
+        Write-Host "hosts 已还原，但备份未删：$backup（$($_.Exception.Message)）" -ForegroundColor Yellow
+        return $false
+    }
+    return -not (Test-Path -LiteralPath $backup)
+}
+
 $git  = Find-Git
 $curl = Find-Curl
 $localSha = (& $git -C $root rev-parse HEAD).Trim()
@@ -386,7 +402,9 @@ finally {
             Write-Host "⚠ hosts 还原后仍含 github.com 映射，请手工检查 $hostsPath" -ForegroundColor Red
         }
         else {
-            Write-Host "hosts 已还原（备份 $backup 可删）" -ForegroundColor Green
+            if (Remove-HostsBackup $backup) {
+                Write-Host "hosts 已还原，备份已删除。" -ForegroundColor Green
+            }
         }
     }
 }
