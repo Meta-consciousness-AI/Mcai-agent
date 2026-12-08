@@ -367,7 +367,7 @@ def render_concept(kb: KnowledgeBase, c: Concept) -> str:
 
     editor_note_html = ""
     if getattr(c, "editor_note", ""):
-        editor_note_html = '<p class="note">编者释义（非原文）：' + _esc(c.editor_note) + '</p>'
+        editor_note_html = '<p class="note">编者释义：' + _esc(c.editor_note) + '</p>'
 
     en_block = ""
     en_def = getattr(c, "definition_en", "")
