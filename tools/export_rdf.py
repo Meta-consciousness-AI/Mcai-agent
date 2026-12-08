@@ -115,6 +115,14 @@ def build(kb: dict, base: str, prefix: str = "mcai",
             b.add(iri(cu), iri(base + "definitionType"), lit(c["definition_type"], ""))
         if c.get("editor_note"):
             b.add(iri(cu), iri(base + "editorNote"), lit(c["editor_note"], "zh"))
+        if c.get("definition_en"):
+            b.add(iri(cu), iri(PREFIXES["skos"] + "definition"), lit(c["definition_en"], "en"))
+        if c.get("editor_note_en"):
+            b.add(iri(cu), iri(base + "editorNote"), lit(c["editor_note_en"], "en"))
+        if c.get("disambiguation"):
+            b.add(iri(cu), iri(base + "disambiguation"), lit(c["disambiguation"], "zh"))
+        if c.get("disambiguation_en"):
+            b.add(iri(cu), iri(base + "disambiguation"), lit(c["disambiguation_en"], "en"))
 
         for src in c.get("sources") or []:
             n += 1

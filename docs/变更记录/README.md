@@ -32,3 +32,20 @@ mcai change --kind term --action update --key 元识 --value "……" --basis "�
 ```
 
 工具会拒绝：缺 `--basis`；数量减少但缺 `--reason`；对象不存在或已存在。拒绝时不写 kb、也不写日志。
+
+## 术语可改字段（`--field`）
+
+| 字段 | 含义 | 说明 |
+|---|---|---|
+| `definition` | 定义（原文） | 65 条现有定义一字不动；改它要走完整核定 |
+| `short_definition` | 一句话定义 | 展示层与 `definition` 完全相同时不渲染那一行 |
+| `editor_note` | **编者释义（非原文）** | 作者 2026-12-09 启用；站点显示为「编者释义（非原文）」；不得是 `definition` 的复制 |
+| `definition_en` | **英文定义** | 中文定义的译文，**以中文为准**；概念页在英文对照块内显示，并带固定声明句 |
+| `editor_note_en` | **英文编者释义** | `editor_note` 的译文，同一英文对照块 |
+| `disambiguation_en` | **英文辨析** | `disambiguation`（阶段性消歧句）的译文，同一英文对照块 |
+| `category` | 分类 | |
+| `en` | 英文术语名 | 机译，非作者译 |
+
+**英文三件套的一致性**：`definition_en` / `editor_note_en` / `disambiguation_en` 要么同时有值、要么同时为空——只有一个非空会被 `tests/test_terminology.py` 判失败。原因是概念页把它们排在同一块里，「只译一半」会让读者以为另一半不存在。
+
+**声明句**：英文块末尾固定显示「英文定义由中文定义译出，以中文为准。」（`mcai/i18n.py` 的 `DEFINITION_EN_DECLARATION`），任何一处显示英文都必须带上它。

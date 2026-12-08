@@ -50,6 +50,8 @@ class Concept:
     definition: str
     definition_type: str = "quote"   # quote | editor
     editor_note: str = ""            # 编者释义（非原文定义）
+    definition_en: str = ""          # 英文定义（译文，以中文为准）
+    editor_note_en: str = ""         # 英文编者释义（译文）
     category: str = "其他"
     en: str = ""
     aliases: list[str] = field(default_factory=list)
@@ -62,6 +64,7 @@ class Concept:
     parent: str = ""            # 衍生术语的父概念
     parent_id: str = ""
     disambiguation: str = ""    # 阶段性消歧句（不进入 definition）
+    disambiguation_en: str = "" # 英文辨析（译文，与 disambiguation 对应）
     tags: list[str] = field(default_factory=list)
     status: str = "ok"
     issues: list[str] = field(default_factory=list)
@@ -95,6 +98,9 @@ class Concept:
             "definition": self.definition,
             "definition_type": self.definition_type,
             "editor_note": self.editor_note,
+            "definition_en": self.definition_en,
+            "editor_note_en": self.editor_note_en,
+            "disambiguation_en": self.disambiguation_en,
             "short_definition": self.short_definition,
             "aliases": self.aliases,
             "tags": self.tags,
@@ -428,6 +434,9 @@ def build(corpus: Corpus, curated: dict, overrides: dict | None = None,
         if patch:
             concept.definition_type = patch.get("definition_type", "editor")
             concept.editor_note = patch.get("editor_note", "")
+            concept.definition_en = patch.get("definition_en", "")
+            concept.editor_note_en = patch.get("editor_note_en", "")
+            concept.disambiguation_en = patch.get("disambiguation_en", "")
     evidence_count = _attach_evidence(concepts, corpus, curated)
     if disambig is not None and getattr(disambig, "active", False):
         for concept in concepts:

@@ -8,7 +8,7 @@ from pathlib import Path
 
 from . import guide, manifest, ordering, schema
 from .ask_template import ASK_TEMPLATE
-from .i18n import EN_NOTE_EN, EN_NOTE_ZH, STATEMENT
+from .i18n import EN_NOTE_EN, EN_NOTE_ZH, DEFINITION_EN_DECLARATION, STATEMENT
 from .extract import Concept, KnowledgeBase
 
 DATASET_DOI = "10.5281/zenodo.23789330"
@@ -65,6 +65,11 @@ article.concept h1{font-family:"Noto Serif SC",serif;font-size:40px;line-height:
 .en{color:var(--muted);font-size:14px;letter-spacing:.06em;margin-bottom:26px}
 .derived-from{margin:-14px 0 22px;font-size:13px;color:var(--muted)}
 .lead{font-size:19px;line-height:1.9;border-left:3px solid var(--accent);padding-left:20px;margin:0 0 32px}
+.shortdef{color:var(--muted);font-size:14px;margin:-6px 0 18px;letter-spacing:.02em}
+.en-block{border-top:1px dashed var(--line);margin-top:44px;padding-top:4px}
+.en-def{font-size:16px;line-height:1.8;color:#3d3a35;margin:0 0 12px}
+.en-sub{font-size:14px;line-height:1.8;color:var(--muted);margin:0 0 10px}
+.en-decl{font-size:13px;color:var(--muted);margin:14px 0 0;padding-left:12px;border-left:2px solid var(--line)}
 h2.sec{font-family:"Noto Serif SC",serif;font-size:20px;margin:40px 0 12px;padding-bottom:8px;border-bottom:1px solid var(--line)}
 .quotes blockquote{margin:0 0 16px;padding:14px 18px;background:var(--card);border:1px solid var(--line);border-radius:8px;color:#3d3a35;font-size:15px}
 .quotes cite{display:block;margin-top:8px;color:var(--muted);font-size:12px;font-style:normal}
@@ -355,6 +360,31 @@ def render_concept(kb: KnowledgeBase, c: Concept) -> str:
                 f'，定义取自该词条的原文语境。</p>'
             )
 
+    short_row = ""
+    if (c.short_definition or "").strip() and c.short_definition.strip() != (c.definition or "").strip():
+        # 短定义与定义完全相同时不渲染这一行，避免同一句话在页面上出现两次。
+        short_row = f'<p class="shortdef">一句话定义：{_esc(c.short_definition)}</p>'
+
+    editor_note_html = ""
+    if getattr(c, "editor_note", ""):
+        editor_note_html = '<p class="note">编者释义（非原文）：' + _esc(c.editor_note) + '</p>'
+
+    en_block = ""
+    en_def = getattr(c, "definition_en", "")
+    en_note = getattr(c, "editor_note_en", "")
+    en_dis = getattr(c, "disambiguation_en", "")
+    if en_def or en_note or en_dis:
+        en_parts = ['<section class="en-block">', '<h2 class="sec">English</h2>']
+        if en_def:
+            en_parts.append(f'<p class="en-def">{_esc(en_def)}</p>')
+        if en_note:
+            en_parts.append(f'<p class="en-sub"><b>Editor’s note:</b> {_esc(en_note)}</p>')
+        if en_dis:
+            en_parts.append(f'<p class="en-sub"><b>Disambiguation:</b> {_esc(en_dis)}</p>')
+        en_parts.append(f'<p class="en-decl">{_esc(DEFINITION_EN_DECLARATION)}</p>')
+        en_parts.append('</section>')
+        en_block = "\n  ".join(en_parts)
+
     body = f"""<main><div class="wrap"><div class="layout">
 <aside class="toc">
   <p class="muted" style="font-size:12px;letter-spacing:.12em">{_esc(c.category)}</p>
@@ -365,8 +395,9 @@ def render_concept(kb: KnowledgeBase, c: Concept) -> str:
   <h1>{_esc(c.term)}</h1>
   {alias_line}
   {parent_line}
+  {short_row}
   <p class="lead">{_esc(c.definition)}</p>
-  {('<p class="note">编者释义（非原文）：' + _esc(c.editor_note) + '</p>') if getattr(c, "editor_note", "") else ''}
+  {editor_note_html}
   <h2 class="sec">定义来源</h2>
   <div class="quotes">{quotes}</div>
   {evidence_html}
@@ -375,6 +406,7 @@ def render_concept(kb: KnowledgeBase, c: Concept) -> str:
   {'<h2 class="sec">被这些概念引用</h2><div class="rel">' + ''.join(inbound) + '</div>' if inbound else ''}
   {campaign_html}
   {'<h2 class="sec">相关问答</h2>' + faq_html if faq_html else ''}
+  {en_block}
 </article>
 </div></div></main>"""
 

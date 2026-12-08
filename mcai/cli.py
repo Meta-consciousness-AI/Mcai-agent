@@ -86,6 +86,12 @@ def cmd_change(args: argparse.Namespace) -> int:
     print(f"[OK] {args.kind} {args.action}：{args.key}")
     print(f"   {tag}")
     print("   计数：" + " / ".join(f"{k} {v}" for k, v in entry["counts_after"].items()))
+    if entry.get("field"):
+        def _brief(v):
+            s = "" if v is None else str(v)
+            return (s[:40] + "…") if len(s) > 40 else (s or "（空）")
+        print(f"   字段：{entry['field']}｜改前：{_brief(entry.get('before'))}")
+        print(f"   改后：{_brief(entry.get('after'))}")
     if entry["counts_before"] != entry["counts_after"]:
         print("   变化：" + " / ".join(
             f"{k} {entry['counts_before'][k]}→{v}" for k, v in entry["counts_after"].items()
@@ -532,7 +538,8 @@ def build_parser() -> argparse.ArgumentParser:
     p_change.add_argument("--key", required=True,
                           help="术语名、问答问题，或「源术语->目标术语」")
     p_change.add_argument("--field", default=None,
-                          help="update 时的字段（术语 definition/short_definition/category/en；"
+                          help="update 时的字段（术语 definition/short_definition/editor_note/"
+                               "definition_en/editor_note_en/disambiguation_en/category/en；"
                                "问答 answer/question/short_answer/confidence；关系 type）")
     p_change.add_argument("--value", default=None, help="新内容（add/update 必填）")
     p_change.add_argument("--reason", default="", help="变更理由（数量减少时必填）")

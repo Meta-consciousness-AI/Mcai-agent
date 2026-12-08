@@ -6,7 +6,7 @@ import json
 from pathlib import Path
 
 from .extract import KnowledgeBase
-from .i18n import EN_NOTE_EN, EN_NOTE_ZH
+from .i18n import EN_NOTE_EN, EN_NOTE_ZH, DEFINITION_EN_DECLARATION
 
 SYSTEM_PROMPT = (
     "你是「元意识学说」的知识助手。回答时严格使用学说自身的术语体系："
@@ -38,6 +38,12 @@ def export(kb: KnowledgeBase, out_dir: str | Path) -> dict:
             "kind": c.kind,
             "parent": c.parent,
             "definition": c.definition,
+            "definition_en": c.definition_en,
+            "definition_en_note": DEFINITION_EN_DECLARATION if c.definition_en else "",
+            "editor_note": c.editor_note,
+            "editor_note_en": c.editor_note_en,
+            "disambiguation": c.disambiguation,
+            "disambiguation_en": c.disambiguation_en,
             "short_definition": c.short_definition,
             "source_documents": sorted({s.doc_title for s in c.sources}),
             "evidence": [
@@ -152,11 +158,15 @@ def export(kb: KnowledgeBase, out_dir: str | Path) -> dict:
 
     with (out / "concepts.csv").open("w", encoding="utf-8-sig", newline="") as fh:
         writer = csv.writer(fh)
-        writer.writerow(["id", "term", "en", "aliases", "category", "definition", "status", "sources"])
+        writer.writerow(["id", "term", "en", "aliases", "category", "definition",
+                         "definition_en", "editor_note", "editor_note_en",
+                         "disambiguation", "disambiguation_en", "status", "sources"])
         for c in kb.concepts:
             writer.writerow([
                 c.id, c.term, c.en, "|".join(c.aliases), c.category,
-                c.definition, c.status, "|".join(sorted({s.doc_title for s in c.sources})),
+                c.definition, c.definition_en, c.editor_note, c.editor_note_en,
+                c.disambiguation, c.disambiguation_en,
+                c.status, "|".join(sorted({s.doc_title for s in c.sources})),
             ])
 
     nodes = [

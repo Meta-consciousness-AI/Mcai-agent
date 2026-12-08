@@ -10,7 +10,7 @@ import sys
 from pathlib import Path
 
 from . import knowledge
-from .i18n import EN_NOTE_EN, EN_NOTE_ZH, STATEMENT
+from .i18n import EN_NOTE_EN, EN_NOTE_ZH, DEFINITION_EN_DECLARATION, STATEMENT
 
 PROTOCOL_VERSION = "2024-11-05"
 from . import __version__
@@ -293,11 +293,15 @@ def call_tool(kb: knowledge.Knowledge, name: str, args: dict) -> dict:
         payload = {k: concept.get(k) for k in (
             "id", "term", "en", "aliases", "category", "kind", "parent",
             "definition", "short_definition", "definition_type", "editor_note",
+            "definition_en", "editor_note_en", "disambiguation", "disambiguation_en",
             "edition_variants", "status", "sources", "evidence", "relations",
         )}
         if concept.get("en"):
             payload["en_note"] = EN_NOTE_EN
             payload["en_note_zh"] = EN_NOTE_ZH
+        if concept.get("definition_en") or concept.get("editor_note_en") \
+                or concept.get("disambiguation_en"):
+            payload["definition_en_note"] = DEFINITION_EN_DECLARATION
         payload["homonyms"] = kb.homonyms(concept["term"])
         return _text(payload)
     if name == "mcai_search":

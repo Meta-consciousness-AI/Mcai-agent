@@ -21,4 +21,9 @@ CATEGORY_EN = {
 DEFINITION_NOTE = "定义以中文为准，英文术语名为机译，仅供参考"
 DEFINITION_NOTE_EN = "Definitions are authoritative in Chinese; English term names are machine translations, for reference only."
 
+# 英文定义的固定声明句：概念页在英文定义下方必须显示一句，防止英文被当成原文。
+DEFINITION_EN_DECLARATION = "英文定义由中文定义译出，以中文为准。"
+DEFINITION_EN_DECLARATION_EN = ("English definitions are translated from the Chinese; "
+                                "the Chinese text is authoritative.")
+
 STATEMENT = "本知识库中的术语与定义，是元意识学说（Meta-Consciousness Theory）的理论模型表述，是一个「序生」模型。此后，它们会在人类与 AI 的共同参与下，以「序生」的方式不断修订、迭代与演化。"

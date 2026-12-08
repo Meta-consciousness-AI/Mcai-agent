@@ -132,8 +132,12 @@ def apply(root: str | Path, *, kind: str, action: str, key: str, field: str | No
     if kind == "term":
         if action == "update":
             c = _concept(payload, key)
-            if used_field not in ("definition", "short_definition", "category", "en"):
-                raise ChangeError("术语可改字段：definition / short_definition / category / en")
+            if used_field not in ("definition", "short_definition", "editor_note",
+                                  "definition_en", "editor_note_en", "disambiguation_en",
+                                  "category", "en"):
+                raise ChangeError(
+                    "术语可改字段：definition / short_definition / editor_note / "
+                    "definition_en / editor_note_en / disambiguation_en / category / en")
             before, after = c.get(used_field), value
             c[used_field] = value
         elif action == "add":
@@ -144,6 +148,8 @@ def apply(root: str | Path, *, kind: str, action: str, key: str, field: str | No
             slug = _slug(key)
             concept = {"id": slug, "term": key, "slug": slug, "en": en,
                        "category": category or "元意识体系", "definition": value,
+                       "definition_type": "quote", "editor_note": "", "definition_en": "",
+                       "editor_note_en": "", "disambiguation_en": "",
                        "short_definition": value[:60], "kind": "core", "parent": "",
                        "parent_id": "", "disambiguation": "", "status": "ok", "issues": [],
                        "sources": [], "variants": [], "edition_variants": [], "evidence": [],
