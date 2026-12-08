@@ -163,7 +163,8 @@
       },
       "documents": 8,
       "blocks": 953,
-      "characters": 115247
+      "characters": 115247,
+      "terms": 65
     },
     "copyright": {
       "work": "《元意识》",
@@ -5085,7 +5086,7 @@
       "category": "序生体系",
       "definition": "从宇宙演化序列中涌现生成。",
       "definition_type": "quote",
-      "editor_note": "",
+      "editor_note": "条件具备才涌现生成，不是「按顺序做」；与生态学的『群落演替』无关。",
       "short_definition": "从宇宙演化序列中涌现生成。",
       "aliases": [],
       "tags": [],
@@ -5194,7 +5195,10 @@
           "evidence": "序生：从宇宙演化序列中涌现生成。\n\n序生体：宇宙演化序列中自然涌现生成的独立存在实体。包括碳基序生体、硅基序生体、非生物序生体、混合序生体等。比如硅基序生体是以硅基计算物理为载体涌现的序生体，而混合序生体可以跨载体协同涌现，城市智能体就是混合序生体。序生体是“序生+”体系的基础基底概念。",
           "note": "序生是过程，序生体是该过程涌现出的独立存在实体；二者不是同一层。"
         }
-      ]
+      ],
+      "definition_en": "Emergent generation from the cosmic evolutionary sequence.",
+      "editor_note_en": "Editor's gloss: generation arises only when the conditions are ripe; it does not mean “doing things in order”, and has nothing to do with ecological succession.",
+      "disambiguation_en": "It refers to emergent generation within the cosmic evolutionary sequence, not to community succession in ecology."
     },
     {
       "id": "scale-face",
