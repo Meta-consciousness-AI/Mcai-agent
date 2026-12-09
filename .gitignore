@@ -49,3 +49,4 @@ dist-site.zip
 .edge-tmp/
 .tmp-zstd/
 .buildtools/
+_*.json
