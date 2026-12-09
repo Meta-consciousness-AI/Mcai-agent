@@ -375,16 +375,14 @@ def render_concept(kb: KnowledgeBase, c: Concept) -> str:
     en_note = getattr(c, "editor_note_en", "")
     en_dis = getattr(c, "disambiguation_en", "")
 
-    # 英文紧跟对应中文，不再统一堆在页尾（作者 2026-12-09 定）
-    en_def_html = ""
-    if en_def:
-        en_def_html = (f'<p class="en-def">{_esc(en_def)}</p>'
-                       f'<p class="en-decl">{_esc(DEFINITION_EN_DECLARATION)}<br>'
-                       f'{_esc(DEFINITION_EN_DECLARATION_EN)}</p>')
-    en_note_html = ""
-    if en_note:
-        en_note_html = f'<p class="en-sub"><b>Editor’s gloss:</b> {_esc(en_note)}</p>'
-    if en_def or en_note or en_dis:
+    # 英文紧跟对应中文；声明只出现一次，放在这组英文的最后，覆盖定义与编者释义（作者 2026-12-09 定）
+    en_def_html = f'<p class="en-def">{_esc(en_def)}</p>' if en_def else ""
+    en_note_html = (f'<p class="en-sub"><b>Editor’s gloss:</b> {_esc(en_note)}</p>'
+                    if en_note else "")
+    if en_def or en_note:
+        en_block = (f'<p class="en-decl">{_esc(DEFINITION_EN_DECLARATION)}<br>'
+                    f'{_esc(DEFINITION_EN_DECLARATION_EN)}</p>')
+    else:
         en_block = ""
 
     body = f"""<main><div class="wrap"><div class="layout">
@@ -402,6 +400,7 @@ def render_concept(kb: KnowledgeBase, c: Concept) -> str:
   {en_def_html}
   {editor_note_html}
   {en_note_html}
+  {en_block}
   <h2 class="sec">定义来源</h2>
   <div class="quotes">{quotes}</div>
   {evidence_html}
