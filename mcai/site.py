@@ -196,6 +196,7 @@ def _page(project: dict, title: str, body: str, head_extra: str = "", active: st
 <footer class="site"><div class="wrap">
   <p>{_esc(project['org'])} / {_esc(ui_text('footer.org', 'en'))} · {_esc(project['name'])} v{_esc(project['version'])}</p>
   <p class="statement">{STATEMENT}<br><span class="en">{STATEMENT_EN}</span></p>
+  <p class="muted">{EN_NOTE_ZH} / {EN_NOTE_EN}</p>
   <p class="muted">{_esc(ui('footer.crawl'))}</p>
   <p class="muted">{_esc(ui('footer.license'))}</p>
   <p class="muted">{_esc(ui('footer.doi'))} / Dataset DOI：<a href="https://doi.org/{DATASET_DOI}">10.5281/zenodo.23789330</a>
