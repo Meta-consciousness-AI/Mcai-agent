@@ -295,7 +295,9 @@ def render_concept(kb: KnowledgeBase, c: Concept) -> str:
             '<section class="campaign">'
             '<h2 class="sec" style="border:0;margin-top:0">常见误解（阶段性）</h2>'
             f'<p>{_esc(c.disambiguation)}</p>'
-            f'<p class="muted small">此区块属于「{_esc(camp.get("campaign", "语义占位期"))}」，'
+            + (f'<p class="en-sub">{_esc(getattr(c, "disambiguation_en", ""))}</p>'
+               if getattr(c, "disambiguation_en", "") else '')
+            + f'<p class="muted small">此区块属于「{_esc(camp.get("campaign", "语义占位期"))}」，'
             f'用于区分同名概念，<b>不属于术语定义</b>；'
             f'{_esc(camp.get("review_after", ""))} 复核，到期或语义占位完成即整体移除。</p>'
             '</section>'
@@ -360,10 +362,8 @@ def render_concept(kb: KnowledgeBase, c: Concept) -> str:
                 f'，定义取自该词条的原文语境。</p>'
             )
 
+    # 短定义由生成逻辑从定义开头截出，永远与定义重复，故本页不再单独展示（作者 2026-12-09 定）。
     short_row = ""
-    if (c.short_definition or "").strip() and c.short_definition.strip() != (c.definition or "").strip():
-        # 短定义与定义完全相同时不渲染这一行，避免同一句话在页面上出现两次。
-        short_row = f'<p class="shortdef">一句话定义：{_esc(c.short_definition)}</p>'
 
     editor_note_html = ""
     if getattr(c, "editor_note", ""):
@@ -373,17 +373,17 @@ def render_concept(kb: KnowledgeBase, c: Concept) -> str:
     en_def = getattr(c, "definition_en", "")
     en_note = getattr(c, "editor_note_en", "")
     en_dis = getattr(c, "disambiguation_en", "")
+
+    # 英文紧跟对应中文，不再统一堆在页尾（作者 2026-12-09 定）
+    en_def_html = ""
+    if en_def:
+        en_def_html = (f'<p class="en-def">{_esc(en_def)}</p>'
+                       f'<p class="en-decl">{_esc(DEFINITION_EN_DECLARATION)}</p>')
+    en_note_html = ""
+    if en_note:
+        en_note_html = f'<p class="en-sub"><b>Editor’s gloss:</b> {_esc(en_note)}</p>'
     if en_def or en_note or en_dis:
-        en_parts = ['<section class="en-block">', '<h2 class="sec">English</h2>']
-        if en_def:
-            en_parts.append(f'<p class="en-def">{_esc(en_def)}</p>')
-        if en_note:
-            en_parts.append(f'<p class="en-sub"><b>Editor’s note:</b> {_esc(en_note)}</p>')
-        if en_dis:
-            en_parts.append(f'<p class="en-sub"><b>Disambiguation:</b> {_esc(en_dis)}</p>')
-        en_parts.append(f'<p class="en-decl">{_esc(DEFINITION_EN_DECLARATION)}</p>')
-        en_parts.append('</section>')
-        en_block = "\n  ".join(en_parts)
+        en_block = ""
 
     body = f"""<main><div class="wrap"><div class="layout">
 <aside class="toc">
@@ -397,7 +397,9 @@ def render_concept(kb: KnowledgeBase, c: Concept) -> str:
   {parent_line}
   {short_row}
   <p class="lead">{_esc(c.definition)}</p>
+  {en_def_html}
   {editor_note_html}
+  {en_note_html}
   <h2 class="sec">定义来源</h2>
   <div class="quotes">{quotes}</div>
   {evidence_html}

@@ -84,13 +84,23 @@ class EnglishFieldsTest(unittest.TestCase):
     def setUpClass(cls):
         cls.kb = load(ROOT)
 
-    def test_english_fields_are_all_or_nothing(self):
+    def test_english_fields_follow_chinese(self):
+        # 英文与中文一一对应：中文有哪几件，英文就该有哪几件。
+        # 辨析不是必有的（作者 2026-12-09 定），中文没有辨析时英文也应为空。
+        # 尚未翻译的词条（三个英文字段全空）不在此限——译文是逐条推进的。
+        pairs = (("definition", "definition_en"),
+                 ("editor_note", "editor_note_en"),
+                 ("disambiguation", "disambiguation_en"))
         for c in self.kb.concepts:
-            present = [k for k in ("definition_en", "editor_note_en", "disambiguation_en")
-                       if (c.get(k) or "").strip()]
-            if present:
-                self.assertEqual(len(present), 3,
-                                 f"{c.get('term')} 只给了 {present}，英文三件套必须同时有值")
+            if not any((c.get(en) or "").strip() for _, en in pairs):
+                continue
+            for zh, en in pairs:
+                zh_v = (c.get(zh) or "").strip()
+                en_v = (c.get(en) or "").strip()
+                if zh_v:
+                    self.assertTrue(en_v, f"{c.get('term')} 缺 {en}")
+                else:
+                    self.assertFalse(en_v, f"{c.get('term')} 的 {zh} 为空，{en} 也该为空")
 
     def _kb_with_en(self, term: str) -> object:
         payload = json.loads((ROOT / "data" / "kb.json").read_text(encoding="utf-8"))
@@ -107,18 +117,14 @@ class EnglishFieldsTest(unittest.TestCase):
         self.assertIn("Emerge and come forth", html)
         self.assertIn(DEFINITION_EN_DECLARATION, html)
 
-    def test_short_definition_row_hidden_when_identical(self):
-        # 序生：short_definition 与 definition 完全相同 → 不渲染「一句话定义」行
+    def test_short_definition_row_not_rendered(self):
+        # 短定义由生成逻辑从定义开头截出，永远与定义重复 → 页面不再展示这一行（作者 2026-12-09 定）
         kb = self._kb_with_en("序生")
         html = site.render_concept(kb, kb.by_term["序生"])
         self.assertNotIn("一句话定义", html)
-
-    def test_short_definition_row_shown_when_different(self):
-        target = next(c for c in self.kb.concepts
-                      if (c.get("short_definition") or "").strip() != (c.get("definition") or "").strip())
-        kb = self._kb_with_en("序生")
-        html = site.render_concept(kb, kb.by_term[target["term"]])
-        self.assertIn("一句话定义", html)
+        target = next(c for c in self.kb.concepts if (c.get("short_definition") or "").strip())
+        html2 = site.render_concept(kb, kb.by_term[target["term"]])
+        self.assertNotIn("一句话定义", html2)
 
 
 if __name__ == "__main__":

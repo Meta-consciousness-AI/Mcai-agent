@@ -133,11 +133,12 @@ def apply(root: str | Path, *, kind: str, action: str, key: str, field: str | No
         if action == "update":
             c = _concept(payload, key)
             if used_field not in ("definition", "short_definition", "editor_note",
-                                  "definition_en", "editor_note_en", "disambiguation_en",
+                                  "definition_en", "editor_note_en",
+                                  "disambiguation", "disambiguation_en",
                                   "category", "en"):
                 raise ChangeError(
                     "术语可改字段：definition / short_definition / editor_note / "
-                    "definition_en / editor_note_en / disambiguation_en / category / en")
+                    "definition_en / editor_note_en / disambiguation / disambiguation_en / category / en")
             before, after = c.get(used_field), value
             c[used_field] = value
         elif action == "add":
