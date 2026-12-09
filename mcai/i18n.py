@@ -5,8 +5,8 @@
 分层：术语后只放英文说明，页面固定位置放一次中文说明。
 """
 
-EN_NOTE_EN = "Machine translation, not the author's; for reference only."
-EN_NOTE_ZH = "机译，非作者译，仅供参考"
+EN_NOTE_EN = "Machine-translated; not our translation and not reviewed by us. For reference only."
+EN_NOTE_ZH = "机译，非我方翻译、未经审校，仅供参考"
 
 # 兼容旧引用
 EN_NOTE = EN_NOTE_ZH
