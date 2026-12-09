@@ -135,11 +135,13 @@ def apply(root: str | Path, *, kind: str, action: str, key: str, field: str | No
             if used_field not in ("definition", "short_definition", "editor_note",
                                   "definition_en", "editor_note_en",
                                   "disambiguation", "disambiguation_en",
-                                  "aliases_en", "category", "en"):
+                                  "aliases_en", "review_status", "review_replaced_by",
+                                  "library", "license", "category", "en"):
                 raise ChangeError(
                     "术语可改字段：definition / short_definition / editor_note / "
                     "definition_en / editor_note_en / disambiguation / disambiguation_en / "
-                    "aliases_en / category / en")
+                    "aliases_en / review_status / review_replaced_by / library / license / "
+                    "category / en")
             before, after = c.get(used_field), value
             c[used_field] = value
         elif action == "add":

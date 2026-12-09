@@ -10,7 +10,8 @@ from . import guide, manifest, ordering, schema
 from .ask_template import ASK_TEMPLATE
 from .i18n import (EN_NOTE_EN, EN_NOTE_ZH, DEFINITION_EN_DECLARATION,
                    DEFINITION_EN_DECLARATION_EN, STATEMENT, STATEMENT_EN,
-                   REVIEW_STATUSES, review_label, ui, ui_text, relation_type_en)
+                   REVIEW_STATUSES, review_label, LICENSE_MCAI, LICENSE_PUBLIC,
+                   ui, ui_text, relation_type_en)
 from .extract import Concept, KnowledgeBase
 
 DATASET_DOI = "10.5281/zenodo.23789330"
@@ -69,6 +70,7 @@ nav.site a:hover{color:var(--ink)}
 .rev-archived{background:#f5f1ea;color:#7a7368;border:1px solid #e2dcd2}
 .rev-legend{font-size:12px;line-height:1.7;color:var(--muted);border-left:3px solid var(--line);padding-left:12px;margin:10px 0 18px}
 .library-block{margin:6px 0 26px;padding:10px 14px;background:var(--card);border:1px solid var(--line);border-radius:8px;font-size:13px;line-height:1.7;color:#3d3a35}
+.entry-license{margin:-16px 0 26px;padding:0 14px;font-size:12px;line-height:1.7;color:var(--muted)}
 article.concept{padding:44px 0 64px;max-width:760px}
 article.concept h1{font-family:"Noto Serif SC",serif;font-size:40px;line-height:1.3;margin:0 0 6px}
 .en{color:var(--muted);font-size:14px;letter-spacing:.06em;margin-bottom:26px}
@@ -211,7 +213,7 @@ def _page(project: dict, title: str, body: str, head_extra: str = "", active: st
   <p class="statement">{STATEMENT}<br><span class="en">{STATEMENT_EN}</span></p>
   <p class="muted">{EN_NOTE_ZH} / {EN_NOTE_EN}</p>
   <p class="muted">{_esc(ui('footer.crawl'))}</p>
-  <p class="muted">{_esc(ui('footer.license'))}</p>
+  <p class="muted">{_esc(ui('footer.license'))} {_esc(ui('license.footer_note'))}</p>
   <p class="muted">{_esc(ui('library.footer'))}</p>
   <p class="muted">{_esc(ui('footer.doi'))} / Dataset DOI：<a href="https://doi.org/{DATASET_DOI}">10.5281/zenodo.23789330</a>
     · {_esc(ui('footer.preprint'))} / Preprint DOI：<a href="https://doi.org/10.5281/zenodo.23830600">10.5281/zenodo.23830600</a>
@@ -440,6 +442,11 @@ def render_concept(kb: KnowledgeBase, c: Concept) -> str:
     legend_html = f'<p class="rev-legend">{_esc(ui("review.legend"))}</p>'
     lib_key = "library.public" if getattr(c, "library", "mcai") == "public" else "library.mcai"
     library_html = f'<p class="library-block">{_esc(ui(lib_key))}</p>'
+    # 本条许可：license 有值以其为准，空则按库继承（public=CC BY 4.0，mcai=CC BY-NC-SA 4.0）
+    entry_license = (getattr(c, "license", "") or "").strip() or (
+        LICENSE_PUBLIC if getattr(c, "library", "mcai") == "public" else LICENSE_MCAI)
+    license_html = f'<p class="entry-license">{_esc(ui_text("license.entry", "zh").replace("{license}", entry_license))}' \
+                   f'<br><span class="en">{_esc(ui_text("license.entry", "en").replace("{license}", entry_license))}</span></p>'
 
     body = f"""<main><div class="wrap"><div class="layout">
 <aside class="toc">
@@ -459,6 +466,7 @@ def render_concept(kb: KnowledgeBase, c: Concept) -> str:
   {en_note_html}
   {en_block}
   {library_html}
+  {license_html}
   <h2 class="sec">{ui('concept.sources')}</h2>
   <div class="quotes">{quotes}</div>
   {evidence_html}

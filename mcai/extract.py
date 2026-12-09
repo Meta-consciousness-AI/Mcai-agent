@@ -60,6 +60,7 @@ class Concept:
     review_status: str = "unreviewed"   # final/revised/new/unreviewed/replaced/archived
     review_replaced_by: str = ""        # replaced 时指向的新词条
     library: str = "mcai"               # mcai / public
+    license: str = ""                   # 空＝按库继承默认许可
     sources: list[Source] = field(default_factory=list)
     variants: list[Variant] = field(default_factory=list)
     edition_variants: list[dict] = field(default_factory=list)
@@ -110,6 +111,7 @@ class Concept:
             "review_status": self.review_status,
             "review_replaced_by": self.review_replaced_by,
             "library": self.library,
+            "license": self.license,
             "short_definition": self.short_definition,
             "aliases": self.aliases,
             "tags": self.tags,

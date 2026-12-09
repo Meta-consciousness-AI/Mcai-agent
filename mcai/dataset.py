@@ -38,6 +38,8 @@ def export(kb: KnowledgeBase, out_dir: str | Path) -> dict:
             "aliases_en": c.aliases_en,
             "review_status": c.review_status,
             "library": c.library,
+            "license": (c.license or "").strip() or (
+                "CC BY 4.0" if c.library == "public" else "CC BY-NC-SA 4.0"),
             "category": c.category,
             "kind": c.kind,
             "parent": c.parent,
@@ -170,13 +172,14 @@ def export(kb: KnowledgeBase, out_dir: str | Path) -> dict:
         writer.writerow(["id", "term", "en", "aliases", "category", "definition",
                          "definition_en", "editor_note", "editor_note_en",
                          "disambiguation", "disambiguation_en",
-                         "review_status", "library", "status", "sources"])
+                         "review_status", "library", "license", "status", "sources"])
         for c in kb.concepts:
             writer.writerow([
                 c.id, c.term, c.en, "|".join(c.aliases), c.category,
                 c.definition, c.definition_en, c.editor_note, c.editor_note_en,
                 c.disambiguation, c.disambiguation_en,
                 c.review_status, c.library,
+                (c.license or "").strip() or ("CC BY 4.0" if c.library == "public" else "CC BY-NC-SA 4.0"),
                 c.status, "|".join(sorted({s.doc_title for s in c.sources})),
             ])
 

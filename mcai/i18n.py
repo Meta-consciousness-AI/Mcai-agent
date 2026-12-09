@@ -204,7 +204,16 @@ UI.update({
         "Entries in the public meta-knowledge base may be freely used with attribution; for all "
         "other content, please credit MCAI Meta-knowledge Base / Meta-Consciousness Theory.",
     ),
+    "license.entry": ("本条许可：{license}", "License for this entry: {license}"),
+    "license.footer_note": (
+        "其中归入公共元知库的条目同时以 CC BY 4.0 提供。",
+        "Entries placed in the public meta-knowledge base are also available under CC BY 4.0.",
+    ),
 })
+
+# 按库分层的默认许可（概念上的 license 有值时以其为准）
+LICENSE_MCAI = "CC BY-NC-SA 4.0"
+LICENSE_PUBLIC = "CC BY 4.0"
 
 
 def review_label(status: str, replace_term: str = "") -> str:
