@@ -143,6 +143,12 @@ def _esc(text: str) -> str:
     return html.escape(text, quote=True)
 
 
+def _rel_label(value: str) -> str:
+    """关系类型：中文在前，有对照时并列英文（如「提及 / mentions」）。"""
+    en = relation_type_en(value)
+    return f"{value} / {en}" if en else value
+
+
 def _doc_label(title: str) -> str:
     """书名号只在标题没有自带时补，避免《《元意识》学说》。"""
     return title if title.startswith("《") else f"《{title}》"
@@ -278,7 +284,8 @@ def render_concept(kb: KnowledgeBase, c: Concept) -> str:
         target = by_term.get(rel["target"])
         if target:
             related.append(
-                f'<a href="/concepts/{target.slug}.html">{_esc(target.term)}<small>{_esc(rel["type"])}</small></a>'
+                f'<a href="/concepts/{target.slug}.html">{_esc(target.term)}'
+                f'<small>{_esc(_rel_label(rel["type"]))}</small></a>'
             )
     inbound = []
     seen_ids = {r["target"] for r in c.relations}
@@ -288,7 +295,8 @@ def render_concept(kb: KnowledgeBase, c: Concept) -> str:
         for rel in other.relations:
             if rel.get("target_id") == c.id:
                 inbound.append(
-                    f'<a href="/concepts/{other.slug}.html">{_esc(other.term)}<small>被引用 · {_esc(rel["type"])}</small></a>'
+                    f'<a href="/concepts/{other.slug}.html">{_esc(other.term)}'
+                    f'<small>{_esc(ui("concept.cited"))} · {_esc(_rel_label(rel["type"]))}</small></a>'
                 )
                 break
 
@@ -311,7 +319,12 @@ def render_concept(kb: KnowledgeBase, c: Concept) -> str:
     faqs.sort(key=lambda f: (f.related[:1] != [c.id], f.kind != "definition"))
     faqs = faqs[:6]
     faq_html = "".join(
-        f'<div class="faq-item"><h3>{_esc(f.question)}</h3><p>{_esc(f.answer)}</p></div>' for f in faqs
+        f'<div class="faq-item"><h3>{_esc(f.question)}</h3>'
+        + (f'<p class="en">{_esc(f.question_en)}</p>' if getattr(f, "question_en", "") else "")
+        + f'<p>{_esc(f.answer)}</p>'
+        + (f'<p class="en">{_esc(f.answer_en)}</p>' if getattr(f, "answer_en", "") else "")
+        + '</div>'
+        for f in faqs
     )
     quotes = "".join(
         f'<blockquote>{_esc(s.quote)}'
@@ -344,7 +357,10 @@ def render_concept(kb: KnowledgeBase, c: Concept) -> str:
         parts = []
         for doc_title, items in groups.items():
             ev_quotes = "".join(
-                f'<blockquote>{_esc(i["quote"])}<cite>{"EN · " if i["lang"] == "en" else ""}'
+                f'<blockquote>{_esc(i["quote"])}'
+                + (f'<span class="en">{_esc(i.get("quote_en", ""))}</span>'
+                   if i.get("quote_en") else "")
+                + f'<cite>{"EN · " if i["lang"] == "en" else ""}'
                 f'{_esc(_doc_label(doc_title))} · {_esc(i["section"] or "正文")}</cite></blockquote>'
                 for i in items
             )
@@ -356,17 +372,20 @@ def render_concept(kb: KnowledgeBase, c: Concept) -> str:
         # 术语名后不再重复机译说明：本页英文正文已有声明，页脚另有全站说明（作者 2026-12-09 定）
         note = ''
         alias_line = f'<div class="en">{_esc(c.en)}{note}' + (
-            f' · 又称 {_esc("、".join(c.aliases))}' if c.aliases else ""
+            f' · {ui("concept.also_known")} {_esc("、".join(c.aliases))}' if c.aliases else ""
+        ) + (
+            f' / {_esc(", ".join(c.aliases_en))}' if getattr(c, "aliases_en", []) else ""
         ) + "</div>"
 
     parent_line = ""
     if c.kind == "derived":
         parent = kb.by_term.get(c.parent)
         if parent:
+            link = f'<a href="/concepts/{parent.slug}.html">{_esc(parent.term)}</a>'
+            zh_line = ui_text('concept.derived_note', 'zh').replace('{term}', link)
+            en_line = ui_text('concept.derived_note', 'en').replace('{term}', link)
             parent_line = (
-                f'<p class="derived-from">相关术语：'
-                f'<a href="/concepts/{parent.slug}.html">{_esc(parent.term)}</a>'
-                f'，定义取自该词条的原文语境。</p>'
+                f'<p class="derived-from">{zh_line}<br><span class="en">{en_line}</span></p>'
             )
 
     # 短定义由生成逻辑从定义开头截出，永远与定义重复，故本页不再单独展示（作者 2026-12-09 定）。
@@ -419,6 +438,17 @@ def render_concept(kb: KnowledgeBase, c: Concept) -> str:
 </div></div></main>"""
 
     url = schema.concept_url(project, c.slug)
+    # 标题与描述：中文在前、英文在后；英文取 definition_en 首句（作者 2026-12-10 定）
+    en_first = ""
+    if getattr(c, "definition_en", "").strip():
+        from .text import first_sentence as _first_sentence
+        en_first = _first_sentence(c.definition_en, 120)
+    page_title = f"{c.term} · {project['brand']} {ui('title.term')}"
+    if en_first:
+        page_title = f"{page_title} · {en_first}"
+    page_desc = c.short_definition
+    if en_first:
+        page_desc = f"{page_desc} · {en_first}"
     head = (
         _jsonld(schema.defined_term(c, project))
         + _jsonld(schema.web_page(c.term, url, c.short_definition, project))
@@ -430,8 +460,8 @@ def render_concept(kb: KnowledgeBase, c: Concept) -> str:
     )
     if faqs:
         head += _jsonld(schema.faq_page(faqs, project, f"{c.term} · 相关问答"))
-    return _page(project, f"{c.term} · {project['brand']} {ui('title.term')}", body, head, "concepts",
-                 path=f"concepts/{c.slug}.html", description=c.short_definition)
+    return _page(project, page_title, body, head, "concepts",
+                 path=f"concepts/{c.slug}.html", description=page_desc)
 
 
 def render_faq(kb: KnowledgeBase) -> str:
