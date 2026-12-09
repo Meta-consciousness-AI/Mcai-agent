@@ -443,9 +443,11 @@ def render_concept(kb: KnowledgeBase, c: Concept) -> str:
     if getattr(c, "definition_en", "").strip():
         from .text import first_sentence as _first_sentence
         en_first = _first_sentence(c.definition_en, 120)
-    page_title = f"{c.term} · {project['brand']} {ui('title.term')}"
-    if en_first:
-        page_title = f"{page_title} · {en_first}"
+    # 标题要短：中英各取术语名，长串留给 description（作者 2026-12-10 定）
+    page_title = f"{c.term}"
+    if (c.en or "").strip():
+        page_title = f"{page_title} / {c.en.strip()}"
+    page_title = f"{page_title} · {project['brand']} {ui('title.term')}"
     page_desc = c.short_definition
     if en_first:
         page_desc = f"{page_desc} · {en_first}"
