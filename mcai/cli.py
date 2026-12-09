@@ -64,6 +64,16 @@ def cmd_build(args: argparse.Namespace) -> int:
     if report["total"]:
         detail = "、".join(f"{k} {v}" for k, v in report["pending"].items())
         print(f"[WARN] 待译清单（中文有值、英文为空）共 {report['total']} 项：{detail}；不阻断构建")
+    if report.get("missing_review_status"):
+        print("[WARN] 缺 review_status（六档修订标记）："
+              + "、".join(report["missing_review_status"][:10])
+              + ("…" if len(report["missing_review_status"]) > 10 else "")
+              + "；不阻断构建")
+    if report.get("missing_library"):
+        print("[WARN] 缺 library（所属库）："
+              + "、".join(report["missing_library"][:10])
+              + ("…" if len(report["missing_library"]) > 10 else "")
+              + "；不阻断构建")
     if args.serve:
         from .server import serve
         serve(home, args.port)

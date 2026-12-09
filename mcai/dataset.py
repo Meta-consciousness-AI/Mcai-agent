@@ -36,6 +36,8 @@ def export(kb: KnowledgeBase, out_dir: str | Path) -> dict:
             "en_note_zh": (EN_NOTE_ZH if c.en else ""),
             "aliases": c.aliases,
             "aliases_en": c.aliases_en,
+            "review_status": c.review_status,
+            "library": c.library,
             "category": c.category,
             "kind": c.kind,
             "parent": c.parent,
@@ -167,12 +169,14 @@ def export(kb: KnowledgeBase, out_dir: str | Path) -> dict:
         writer = csv.writer(fh)
         writer.writerow(["id", "term", "en", "aliases", "category", "definition",
                          "definition_en", "editor_note", "editor_note_en",
-                         "disambiguation", "disambiguation_en", "status", "sources"])
+                         "disambiguation", "disambiguation_en",
+                         "review_status", "library", "status", "sources"])
         for c in kb.concepts:
             writer.writerow([
                 c.id, c.term, c.en, "|".join(c.aliases), c.category,
                 c.definition, c.definition_en, c.editor_note, c.editor_note_en,
                 c.disambiguation, c.disambiguation_en,
+                c.review_status, c.library,
                 c.status, "|".join(sorted({s.doc_title for s in c.sources})),
             ])
 

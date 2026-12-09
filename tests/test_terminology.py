@@ -158,5 +158,43 @@ class BilingualUiTest(unittest.TestCase):
         self.assertFalse(missing, f"缺 type_en：{missing}")
 
 
+class ReviewMarkTest(unittest.TestCase):
+    """六档修订标记与两个库：文案与两份规范逐字一致，字段齐全。"""
+
+    @classmethod
+    def setUpClass(cls):
+        cls.kb = load(ROOT)
+
+    def test_every_concept_has_status_and_library(self):
+        from mcai.i18n import REVIEW_STATUSES
+        for c in self.kb.concepts:
+            self.assertIn(c.get("review_status"), REVIEW_STATUSES, c.get("term"))
+            self.assertIn(c.get("library"), ("mcai", "public"), c.get("term"))
+
+    def test_six_labels_match_spec(self):
+        from mcai.i18n import review_label
+        expect = {
+            "final": "本轮已定稿 / Finalized in this round",
+            "revised": "本轮已修订 / Revised in this round",
+            "new": "本轮新增 / Added in this round",
+            "unreviewed": "上一版内容，待复核 / From the previous edition — pending review",
+            "archived": "本轮起归入公共元知库 / Moved into the public meta-knowledge base from this round",
+        }
+        for status, text in expect.items():
+            self.assertEqual(review_label(status), text)
+        self.assertEqual(review_label("replaced", "新词"),
+                         "本轮改用「新词」 / Replaced by “新词” in this round")
+
+    def test_legend_and_library_statements(self):
+        from mcai.i18n import UI, LIBRARY_MCAI_ZH, LIBRARY_PUBLIC_ZH
+        legend_zh, legend_en = UI["review.legend"]
+        self.assertTrue(legend_zh.startswith("修订标记说明："))
+        self.assertTrue(legend_en.startswith("About the edition marks:"))
+        self.assertIn("本条已归入公共元知库，可自由使用与再发布；使用时注明来源即可。",
+                      UI["library.public"][0])
+        self.assertTrue(UI["library.mcai"][0].startswith(f"本条属于 {LIBRARY_MCAI_ZH}，未归入{LIBRARY_PUBLIC_ZH}。"))
+        self.assertIn("公共元知库部分可自由使用（注明来源）", UI["library.footer"][0])
+
+
 if __name__ == "__main__":
     unittest.main()

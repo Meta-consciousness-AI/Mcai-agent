@@ -10,7 +10,7 @@ from . import guide, manifest, ordering, schema
 from .ask_template import ASK_TEMPLATE
 from .i18n import (EN_NOTE_EN, EN_NOTE_ZH, DEFINITION_EN_DECLARATION,
                    DEFINITION_EN_DECLARATION_EN, STATEMENT, STATEMENT_EN,
-                   ui, ui_text, relation_type_en)
+                   REVIEW_STATUSES, review_label, ui, ui_text, relation_type_en)
 from .extract import Concept, KnowledgeBase
 
 DATASET_DOI = "10.5281/zenodo.23789330"
@@ -62,6 +62,13 @@ nav.site a:hover{color:var(--ink)}
 .badge{display:inline-block;padding:1px 7px;border-radius:4px;font-size:11px;background:var(--tag);color:var(--muted)}
 .badge.conflict{background:#fbe6e3;color:#a3311f}
 .badge.thin{background:#fdf3dc;color:#8a6a1d}
+.badge.rev{margin-left:10px;font-size:12px;vertical-align:middle}
+.rev-final,.rev-revised,.rev-new{background:#e7f2ea;color:#2f6b45}
+.rev-unreviewed{background:#ececec;color:#6b6b6b}
+.rev-replaced{background:#f3ede2;color:#7a5a1e}
+.rev-archived{background:#f5f1ea;color:#7a7368;border:1px solid #e2dcd2}
+.rev-legend{font-size:12px;line-height:1.7;color:var(--muted);border-left:3px solid var(--line);padding-left:12px;margin:10px 0 18px}
+.library-block{margin:6px 0 26px;padding:10px 14px;background:var(--card);border:1px solid var(--line);border-radius:8px;font-size:13px;line-height:1.7;color:#3d3a35}
 article.concept{padding:44px 0 64px;max-width:760px}
 article.concept h1{font-family:"Noto Serif SC",serif;font-size:40px;line-height:1.3;margin:0 0 6px}
 .en{color:var(--muted);font-size:14px;letter-spacing:.06em;margin-bottom:26px}
@@ -205,6 +212,7 @@ def _page(project: dict, title: str, body: str, head_extra: str = "", active: st
   <p class="muted">{EN_NOTE_ZH} / {EN_NOTE_EN}</p>
   <p class="muted">{_esc(ui('footer.crawl'))}</p>
   <p class="muted">{_esc(ui('footer.license'))}</p>
+  <p class="muted">{_esc(ui('library.footer'))}</p>
   <p class="muted">{_esc(ui('footer.doi'))} / Dataset DOI：<a href="https://doi.org/{DATASET_DOI}">10.5281/zenodo.23789330</a>
     · {_esc(ui('footer.preprint'))} / Preprint DOI：<a href="https://doi.org/10.5281/zenodo.23830600">10.5281/zenodo.23830600</a>
     · <a href="https://philarchive.org/rec/MCAKAO">{_esc(ui('footer.philarchive'))}</a></p>
@@ -410,6 +418,29 @@ def render_concept(kb: KnowledgeBase, c: Concept) -> str:
     else:
         en_block = ""
 
+    # 修订标记（六档）：标题右侧徽标 + 页面顶部一次图例 + 定义区下方的所属库声明（作者 2026-12-10 定）
+    status = getattr(c, "review_status", "") or ""
+    status_badge = ""
+    if status in REVIEW_STATUSES:
+        label = review_label(status, getattr(c, "review_replaced_by", "") or "")
+        zh_label, en_label = ui_text(f"review.{status}", "zh"), ui_text(f"review.{status}", "en")
+        if status == "replaced":
+            term = getattr(c, "review_replaced_by", "") or "—"
+            target = kb.by_term.get(term)
+            zh_label = zh_label.replace("{term}", term)
+            en_label = en_label.replace("{term}", term)
+            if target:
+                link = f'<a href="/concepts/{target.slug}.html">{_esc(term)}</a>'
+                zh_label = zh_label.replace(_esc(term), link)
+                en_label = en_label.replace(_esc(term), link)
+        status_badge = (
+            f'<span class="badge rev rev-{_esc(status)}">'
+            f'{zh_label} / {en_label}</span>'
+        )
+    legend_html = f'<p class="rev-legend">{_esc(ui("review.legend"))}</p>'
+    lib_key = "library.public" if getattr(c, "library", "mcai") == "public" else "library.mcai"
+    library_html = f'<p class="library-block">{_esc(ui(lib_key))}</p>'
+
     body = f"""<main><div class="wrap"><div class="layout">
 <aside class="toc">
   <p class="muted" style="font-size:12px;letter-spacing:.12em">{_esc(c.category)}</p>
@@ -417,7 +448,8 @@ def render_concept(kb: KnowledgeBase, c: Concept) -> str:
 </aside>
 <article class="concept">
   <span class="badge">{_esc(c.category)}</span>
-  <h1>{_esc(c.term)}</h1>
+  {legend_html}
+  <h1>{_esc(c.term)} {status_badge}</h1>
   {alias_line}
   {parent_line}
   {short_row}
@@ -426,6 +458,7 @@ def render_concept(kb: KnowledgeBase, c: Concept) -> str:
   {editor_note_html}
   {en_note_html}
   {en_block}
+  {library_html}
   <h2 class="sec">{ui('concept.sources')}</h2>
   <div class="quotes">{quotes}</div>
   {evidence_html}
@@ -795,7 +828,10 @@ def translation_report(kb: KnowledgeBase) -> dict:
         "关系 type_en": sum(1 for c in kb.concepts for r in c.relations if not relation_type_en(r.get("type", ""))),
     }
     counts = {k: v for k, v in counts.items() if v}
-    return {"pending": counts, "total": sum(counts.values())}
+    missing_status = [c.term for c in kb.concepts if not (c.review_status or "").strip()]
+    missing_library = [c.term for c in kb.concepts if not (c.library or "").strip()]
+    return {"pending": counts, "total": sum(counts.values()),
+            "missing_review_status": missing_status, "missing_library": missing_library}
 
 
 def build_site(kb: KnowledgeBase, out_dir: str | Path) -> dict:

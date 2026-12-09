@@ -161,3 +161,59 @@ def ui_text(key: str, lang: str = "zh") -> str:
 
 def relation_type_en(value: str) -> str:
     return RELATION_TYPE_EN.get(value, "")
+
+
+# ---------------------------------------------------------------- 两个库（名称只在这里定义一次）
+LIBRARY_MCAI_ZH = "MCAI 元知库"
+LIBRARY_MCAI_EN = "the MCAI meta-knowledge base"
+LIBRARY_PUBLIC_ZH = "公共元知库"
+LIBRARY_PUBLIC_EN = "the public meta-knowledge base"
+
+# 六档修订标记、图例、两个库的声明、页脚补充行：文案照两份规范原文，不得改写。
+REVIEW_STATUSES = ("final", "revised", "new", "unreviewed", "replaced", "archived")
+
+UI.update({
+    "review.final": ("本轮已定稿", "Finalized in this round"),
+    "review.revised": ("本轮已修订", "Revised in this round"),
+    "review.new": ("本轮新增", "Added in this round"),
+    "review.unreviewed": ("上一版内容，待复核", "From the previous edition — pending review"),
+    "review.replaced": ("本轮改用「{term}」", "Replaced by “{term}” in this round"),
+    "review.archived": ("本轮起归入公共元知库",
+                        "Moved into the public meta-knowledge base from this round"),
+    "review.legend": (
+        "修订标记说明：标「本轮已定稿／已修订／新增」的条目，是这一轮逐条核定过的；"
+        "标「上一版内容，待复核」的，是上一版沿用、本轮尚未复核，以后可能修订。",
+        "About the edition marks: entries marked “Finalized / Revised / Added in this round” "
+        "were reviewed one by one in this round; those marked “From the previous edition — "
+        "pending review” are carried over from the previous edition and may be revised in a later round.",
+    ),
+    "library.public": (
+        "本条已归入公共元知库，可自由使用与再发布；使用时注明来源即可。",
+        "This entry is part of the public meta-knowledge base and may be freely used and "
+        "redistributed with attribution.",
+    ),
+    "library.mcai": (
+        "本条属于 MCAI 元知库，未归入公共元知库。使用或引用时请注明出处："
+        "MCAI 元知库／元意识学说（Meta-Consciousness Theory），并附本站链接。",
+        "This entry belongs to the MCAI meta-knowledge base and has not been placed in the "
+        "public one. When using or citing it, please credit MCAI Meta-knowledge Base / "
+        "Meta-Consciousness Theory, with a link to this site.",
+    ),
+    "library.footer": (
+        "公共元知库部分可自由使用（注明来源）；其余内容引用请注明 MCAI 元知库／元意识学说。",
+        "Entries in the public meta-knowledge base may be freely used with attribution; for all "
+        "other content, please credit MCAI Meta-knowledge Base / Meta-Consciousness Theory.",
+    ),
+})
+
+
+def review_label(status: str, replace_term: str = "") -> str:
+    """六档标记的对外文案；replaced 需要替代词。"""
+    pair = UI.get(f"review.{status}")
+    if not pair:
+        return ""
+    zh, en = pair
+    if status == "replaced":
+        zh = zh.replace("{term}", replace_term or "—")
+        en = en.replace("{term}", replace_term or "—")
+    return f"{zh} / {en}"

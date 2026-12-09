@@ -57,6 +57,9 @@ class Concept:
     en: str = ""
     aliases: list[str] = field(default_factory=list)
     aliases_en: list[str] = field(default_factory=list)   # 英文别名（本轮只留空位）
+    review_status: str = "unreviewed"   # final/revised/new/unreviewed/replaced/archived
+    review_replaced_by: str = ""        # replaced 时指向的新词条
+    library: str = "mcai"               # mcai / public
     sources: list[Source] = field(default_factory=list)
     variants: list[Variant] = field(default_factory=list)
     edition_variants: list[dict] = field(default_factory=list)
@@ -104,6 +107,9 @@ class Concept:
             "editor_note_en": self.editor_note_en,
             "disambiguation_en": self.disambiguation_en,
             "aliases_en": self.aliases_en,
+            "review_status": self.review_status,
+            "review_replaced_by": self.review_replaced_by,
+            "library": self.library,
             "short_definition": self.short_definition,
             "aliases": self.aliases,
             "tags": self.tags,
