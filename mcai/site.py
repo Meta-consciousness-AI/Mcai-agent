@@ -348,7 +348,8 @@ def render_concept(kb: KnowledgeBase, c: Concept) -> str:
 
     alias_line = ""
     if c.aliases or c.en:
-        note = f'<span class="en-note">（{EN_NOTE_EN}）</span>' if c.en else ''
+        # 术语名后不再重复机译说明：本页英文正文已有声明，页脚另有全站说明（作者 2026-12-09 定）
+        note = ''
         alias_line = f'<div class="en">{_esc(c.en)}{note}' + (
             f' · 又称 {_esc("、".join(c.aliases))}' if c.aliases else ""
         ) + "</div>"
@@ -409,7 +410,6 @@ def render_concept(kb: KnowledgeBase, c: Concept) -> str:
   {'<h2 class="sec">被这些概念引用</h2><div class="rel">' + ''.join(inbound) + '</div>' if inbound else ''}
   {campaign_html}
   {'<h2 class="sec">相关问答</h2>' + faq_html if faq_html else ''}
-  {en_block}
 </article>
 </div></div></main>"""
 
