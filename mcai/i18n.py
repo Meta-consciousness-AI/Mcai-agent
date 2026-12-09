@@ -28,3 +28,132 @@ DEFINITION_EN_DECLARATION_EN = ("The English is machine-translated — not our t
                                 "and is for reference only. The Chinese text is authoritative in all cases.")
 
 STATEMENT = "本知识库中的术语与定义，是元意识学说（Meta-Consciousness Theory）的理论模型表述，是一个「序生」模型。此后，它们会在人类与 AI 的共同参与下，以「序生」的方式不断修订、迭代与演化。"
+
+STATEMENT_EN = ("The terms and definitions in this knowledge base are a theoretical-model expression of the "
+                "Meta-Consciousness Theory — a \"progeneration\" model. They will keep being revised, iterated "
+                "and evolved in the progenerative way, with humans and AI taking part together.")
+
+# ---------------------------------------------------------------- 界面文案
+# 规则：界面串一律写在这里（键 → 中/英），渲染时并列成「中文 / English」，中文在前。
+# 页面正文（定义、问答、引证）不在此表——它们来自知识库，另行按字段译。
+UI: dict[str, tuple[str, str]] = {
+    # 顶部导航 7 项
+    "nav.concepts": ("概念", "Concepts"),
+    "nav.ask": ("提问", "Ask"),
+    "nav.about": ("关于", "About"),
+    "nav.faq": ("问答", "Q&A"),
+    "nav.disambiguation": ("消歧", "Disambiguation"),
+    "nav.dataset": ("数据集", "Dataset"),
+    "nav.dashboard": ("观测台", "Dashboard"),
+    # 概念页章节
+    "concept.sources": ("定义来源", "Definition sources"),
+    "concept.related": ("相关概念", "Related concepts"),
+    "concept.inbound": ("被这些概念引用", "Referenced by"),
+    "concept.faq": ("相关问答", "Related Q&A"),
+    "concept.variants": ("其他表述（待裁定）", "Other phrasings (pending)"),
+    "concept.editions": ("其他版本（并存）", "Other editions (coexisting)"),
+    "concept.evidence": ("文献引证", "Citations"),
+    "concept.misreading": ("常见误解（阶段性）", "Common misreadings (provisional)"),
+    "concept.editor_note": ("编者释义", "Editor's note"),
+    "concept.short": ("一句话定义", "In one sentence"),
+    "concept.back": ("← 全部概念", "← All concepts"),
+    "concept.english": ("English", "English"),
+    # 首页
+    "index.title": ("概念", "Concepts"),
+    "index.all": ("全部", "All"),
+    "index.search": ("搜索概念、别名或定义中的关键词…", "Search terms, aliases or definitions…"),
+    "index.rebuild": ("重新构建", "Rebuild"),
+    # 问答页
+    "faq.title": ("常见问题", "Frequently asked questions"),
+    "faq.curated": ("核心问答", "Core Q&A"),
+    "faq.contrast": ("概念辨析", "Concept distinctions"),
+    "faq.definition": ("定义问答", "Definition Q&A"),
+    "faq.evidence": ("原典论述", "From primary texts"),
+    "faq.disambiguation": ("语义消歧（阶段性）", "Semantic disambiguation (provisional)"),
+    # 消歧页
+    "disambig.title": ("术语消歧", "Term disambiguation"),
+    "disambig.homonyms": ("同名概念", "Same-name concepts"),
+    "disambig.deprecated": ("已废弃术语", "Deprecated terms"),
+    "disambig.machine": ("机器可读", "Machine-readable"),
+    # 数据集页
+    "dataset.title": ("结构化数据集", "Structured dataset"),
+    "dataset.files": ("文件清单", "File list"),
+    "dataset.cite": ("如何引用", "How to cite"),
+    "dataset.distribution": ("概念分布", "Concepts by category"),
+    "dataset.corpus": ("语料来源", "Corpus sources"),
+    # 关于页
+    "about.title": ("元意识学说是什么", "What the Meta-Consciousness Theory is"),
+    "about.core": ("核心术语", "Core terms"),
+    "about.sources": ("原始文献与版本", "Primary texts and editions"),
+    "about.usage": ("怎么使用", "How to use"),
+    # 提问页
+    "ask.title": ("提问", "Ask"),
+    "ask.placeholder": ("输入问题…", "Type your question…"),
+    "ask.submit": ("提交", "Submit"),
+    "ask.copy": ("复制链接", "Copy link"),
+    # 页脚 4 行
+    "footer.org": ("元意识（重庆）人工智能科技有限公司", "Meta-Consciousness AI (Chongqing) Co., Ltd."),
+    "footer.crawl": ("本站所有术语与问答均可被 AI 抓取引用。",
+                     "All terms and Q&A on this site may be crawled and cited by AI."),
+    "footer.license": ("数据集以 CC BY-NC-SA 4.0 许可开放。",
+                       "The dataset is released under CC BY-NC-SA 4.0."),
+    "footer.doi": ("数据集 DOI", "Dataset DOI"),
+    "footer.preprint": ("预印本 DOI", "Preprint DOI"),
+    "footer.philarchive": ("PhilArchive 条目", "PhilArchive record"),
+    # 页面标题后缀
+    "title.concepts": ("结构化知识库", "Structured knowledge base"),
+    "title.term": ("术语", "Term"),
+    "title.faq": ("问答", "Q&A"),
+    "title.dataset": ("数据集", "Dataset"),
+    "title.disambiguation": ("术语消歧", "Disambiguation"),
+    "title.about": ("关于", "About"),
+    "title.ask": ("提问", "Ask"),
+}
+
+# 24 种关系类型的中英对照（数据库里存中文；英文只用于展示与导出）
+RELATION_TYPE_EN: dict[str, str] = {
+    "产出凭证": "produces credential",
+    "包含": "contains",
+    "同源共出": "co-emerges from the same source",
+    "存在于": "exists in",
+    "属于": "belongs to",
+    "提及": "mentions",
+    "显化": "manifests",
+    "本体论表述": "ontological formulation",
+    "沉淀固化": "sediments and consolidates",
+    "测创解码": "measurement-creation decoding",
+    "涌现生成": "emerges and generates",
+    "生成": "generates",
+    "确权规则": "rights-confirmation rule",
+    "离散运行": "runs discretely",
+    "稳定结构": "stable structure",
+    "累积塑造": "cumulatively shapes",
+    "经由": "via",
+    "维度面": "dimensional aspect",
+    "衍生自": "derives from",
+    "观测切换": "observation switch",
+    "觉知面": "awareness aspect",
+    "认知行为": "cognitive act",
+    "运行机制": "operating mechanism",
+    "集合与超越": "set and transcendence",
+}
+
+
+def ui(key: str) -> str:
+    """界面串：中文 / English 并列，中文在前。键不存在时原样返回，便于发现漏登记。"""
+    pair = UI.get(key)
+    if not pair:
+        return key
+    zh, en = pair
+    return f"{zh} / {en}" if en else zh
+
+
+def ui_text(key: str, lang: str = "zh") -> str:
+    pair = UI.get(key)
+    if not pair:
+        return key
+    return pair[0] if lang == "zh" else pair[1]
+
+
+def relation_type_en(value: str) -> str:
+    return RELATION_TYPE_EN.get(value, "")

@@ -56,6 +56,14 @@ def cmd_build(args: argparse.Namespace) -> int:
     if result["coverage_missing"]:
         print("[WARN] 词表覆盖缺失：" + "、".join(result["coverage_missing"]))
     print(f"[SITE] 站点：{home / 'dist' / 'index.html'}")
+    # 待译清单：中文有值而英文为空，汇总一条警告；不阻断构建（译文分批灌入）。
+    from .knowledge import load as _load
+    from .pipeline import kb_from_payload as _from_payload
+    from . import site as _site
+    report = _site.translation_report(_from_payload(_load(home).payload))
+    if report["total"]:
+        detail = "、".join(f"{k} {v}" for k, v in report["pending"].items())
+        print(f"[WARN] 待译清单（中文有值、英文为空）共 {report['total']} 项：{detail}；不阻断构建")
     if args.serve:
         from .server import serve
         serve(home, args.port)

@@ -6,7 +6,7 @@ import json
 from pathlib import Path
 
 from .extract import KnowledgeBase
-from .i18n import (EN_NOTE_EN, EN_NOTE_ZH, DEFINITION_EN_DECLARATION,
+from .i18n import (EN_NOTE_EN, EN_NOTE_ZH, DEFINITION_EN_DECLARATION, relation_type_en,
                    DEFINITION_EN_DECLARATION_EN)
 
 SYSTEM_PROMPT = (
@@ -35,6 +35,7 @@ def export(kb: KnowledgeBase, out_dir: str | Path) -> dict:
             "en_note": (EN_NOTE_EN if c.en else ""),
             "en_note_zh": (EN_NOTE_ZH if c.en else ""),
             "aliases": c.aliases,
+            "aliases_en": c.aliases_en,
             "category": c.category,
             "kind": c.kind,
             "parent": c.parent,
@@ -66,6 +67,7 @@ def export(kb: KnowledgeBase, out_dir: str | Path) -> dict:
             "doc": e["doc_title"],
             "section": e["section"],
             "quote": e["quote"],
+            "quote_en": e.get("quote_en", ""),
             "lang": e["lang"],
         }
         for c in kb.concepts
@@ -121,6 +123,7 @@ def export(kb: KnowledgeBase, out_dir: str | Path) -> dict:
             "from": c.term,
             "to": r.get("target", ""),
             "type": r.get("type", ""),
+            "type_en": relation_type_en(r.get("type", "")),
             "tier": r.get("tier", "core"),
             "evidence": r.get("evidence", ""),
         }
@@ -133,7 +136,9 @@ def export(kb: KnowledgeBase, out_dir: str | Path) -> dict:
         {
             "id": f.id,
             "question": f.question,
+            "question_en": f.question_en,
             "answer": f.answer,
+            "answer_en": f.answer_en,
             "short_answer": f.short_answer,
             "kind": f.kind,
             "related": f.related,
@@ -176,7 +181,8 @@ def export(kb: KnowledgeBase, out_dir: str | Path) -> dict:
         for c in kb.concepts
     ]
     edges = [
-        {"source": c.slug, "target": r["target_id"], "type": r["type"], "evidence": r.get("evidence", "")}
+        {"source": c.slug, "target": r["target_id"], "type": r["type"],
+         "type_en": relation_type_en(r["type"]), "evidence": r.get("evidence", "")}
         for c in kb.concepts
         for r in c.relations
         if r.get("target_id")

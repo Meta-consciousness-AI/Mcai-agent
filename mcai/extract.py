@@ -33,6 +33,7 @@ class Source:
     char_end: int = -1
     origin: str = "corpus"
     edition: str = ""
+    quote_en: str = ""               # 引文英文译文（本轮只留空位）
 
 
 @dataclass
@@ -55,6 +56,7 @@ class Concept:
     category: str = "其他"
     en: str = ""
     aliases: list[str] = field(default_factory=list)
+    aliases_en: list[str] = field(default_factory=list)   # 英文别名（本轮只留空位）
     sources: list[Source] = field(default_factory=list)
     variants: list[Variant] = field(default_factory=list)
     edition_variants: list[dict] = field(default_factory=list)
@@ -101,6 +103,7 @@ class Concept:
             "definition_en": self.definition_en,
             "editor_note_en": self.editor_note_en,
             "disambiguation_en": self.disambiguation_en,
+            "aliases_en": self.aliases_en,
             "short_definition": self.short_definition,
             "aliases": self.aliases,
             "tags": self.tags,
@@ -128,6 +131,8 @@ class Faq:
     source_terms: list[str] = field(default_factory=list)
     confidence: str = "medium"
     campaign: bool = False
+    question_en: str = ""            # 问题英文译文（本轮只留空位）
+    answer_en: str = ""              # 答案英文译文（本轮只留空位）
 
     @property
     def short_answer(self) -> str:
@@ -144,6 +149,8 @@ class Faq:
             "related": self.related,
             "source_terms": self.source_terms,
             "confidence": self.confidence,
+            "question_en": self.question_en,
+            "answer_en": self.answer_en,
         }
 
 
@@ -647,6 +654,7 @@ def _attach_evidence(concepts: list[Concept], corpus: Corpus, curated: dict,
                         "section": block.section[-1] if block.section else "",
                         "location": block.location,
                         "quote": sentence,
+                        "quote_en": "",
                         "lang": lang,
                         "score": score,
                     }))

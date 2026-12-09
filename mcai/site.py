@@ -9,7 +9,8 @@ from pathlib import Path
 from . import guide, manifest, ordering, schema
 from .ask_template import ASK_TEMPLATE
 from .i18n import (EN_NOTE_EN, EN_NOTE_ZH, DEFINITION_EN_DECLARATION,
-                   DEFINITION_EN_DECLARATION_EN, STATEMENT)
+                   DEFINITION_EN_DECLARATION_EN, STATEMENT, STATEMENT_EN,
+                   ui, ui_text, relation_type_en)
 from .extract import Concept, KnowledgeBase
 
 DATASET_DOI = "10.5281/zenodo.23789330"
@@ -157,13 +158,13 @@ def _page(project: dict, title: str, body: str, head_extra: str = "", active: st
     canonical = f"{base}/{path.lstrip('/')}"
     desc = description or f"{project['brand']}学说的结构化知识资产：术语定义、标准问答、知识图谱与开放数据集。"
     nav = [
-        ("index.html", "概念", "concepts"),
-        ("ask.html", "提问", "ask"),
-        ("about.html", "关于", "about"),
-        ("faq/index.html", "问答", "faq"),
-        ("disambiguation.html", "消歧", "disambiguation"),
-        ("dataset/index.html", "数据集", "dataset"),
-        ("dashboard.html", "观测台", "dashboard"),
+        ("index.html", ui("nav.concepts"), "concepts"),
+        ("ask.html", ui("nav.ask"), "ask"),
+        ("about.html", ui("nav.about"), "about"),
+        ("faq/index.html", ui("nav.faq"), "faq"),
+        ("disambiguation.html", ui("nav.disambiguation"), "disambiguation"),
+        ("dataset/index.html", ui("nav.dataset"), "dataset"),
+        ("dashboard.html", ui("nav.dashboard"), "dashboard"),
     ]
     links = "".join(
         f'<a href="/{href}"{" style=\'color:var(--ink)\'" if key == active else ""}>{label}</a>'
@@ -193,12 +194,13 @@ def _page(project: dict, title: str, body: str, head_extra: str = "", active: st
 </div></header>
 {body}
 <footer class="site"><div class="wrap">
-  <p>{_esc(project['org'])} · {_esc(project['name'])} v{_esc(project['version'])}</p>
-  <p class="statement">{STATEMENT}</p>
-  <p class="muted">{EN_NOTE_ZH} / {EN_NOTE_EN}</p>
-  <p class="muted">本站所有术语与问答均可被 AI 抓取引用。数据集以 {_esc(project['license'])} 许可开放。</p>
-  <p class="muted">数据集 DOI：<a href="https://doi.org/{DATASET_DOI}">10.5281/zenodo.23789330</a></p>
-  <p class="muted">预印本 DOI：<a href="https://doi.org/10.5281/zenodo.23830600">10.5281/zenodo.23830600</a> · <a href="https://philarchive.org/rec/MCAKAO">PhilArchive 条目</a></p>
+  <p>{_esc(project['org'])} / {_esc(ui_text('footer.org', 'en'))} · {_esc(project['name'])} v{_esc(project['version'])}</p>
+  <p class="statement">{STATEMENT}<br><span class="en">{STATEMENT_EN}</span></p>
+  <p class="muted">{_esc(ui('footer.crawl'))}</p>
+  <p class="muted">{_esc(ui('footer.license'))}</p>
+  <p class="muted">{_esc(ui('footer.doi'))} / Dataset DOI：<a href="https://doi.org/{DATASET_DOI}">10.5281/zenodo.23789330</a>
+    · {_esc(ui('footer.preprint'))} / Preprint DOI：<a href="https://doi.org/10.5281/zenodo.23830600">10.5281/zenodo.23830600</a>
+    · <a href="https://philarchive.org/rec/MCAKAO">{_esc(ui('footer.philarchive'))}</a></p>
 </div></footer>
 <script src="/assets/app.js"></script>
 <script>try{{fetch("{TRACK_URL}?src=p-{path.replace('/', '-').replace('.html', '')}",{{mode:"no-cors",redirect:"manual",cache:"no-store"}}).catch(function(){{}})}}catch(e){{}}</script>
@@ -208,7 +210,7 @@ def _page(project: dict, title: str, body: str, head_extra: str = "", active: st
 def render_index(kb: KnowledgeBase) -> str:
     project = kb.project
     cats = ordering.ordered_categories(kb.stats["categories"])
-    chips = '<button class="chip active" data-cat="all">全部</button>' + "".join(
+    chips = f'<button class="chip active" data-cat="all">{ui("index.all")}</button>' + "".join(
         f'<button class="chip" data-cat="{_esc(c)}">{_esc(c)}</button>' for c, _ in cats
     )
     derived_count = kb.stats.get("concept_kind", {}).get("derived", 0)
@@ -255,15 +257,15 @@ def render_index(kb: KnowledgeBase) -> str:
 </div></section>
 <section class="wrap">
   <div class="toolbar">
-    <input id="search" type="search" placeholder="搜索概念、别名或定义中的关键词…">
-    <button class="btn ghost" id="rebuild" type="button">重新构建</button>
+    <input id="search" type="search" placeholder="{ui('index.search')}">
+    <button class="btn ghost" id="rebuild" type="button">{ui('index.rebuild')}</button>
   </div>
   <div class="toolbar" style="padding-top:4px">{chips}</div>
   <div class="grid">{''.join(cards)}</div>
 </section>
 </main>"""
     head = _jsonld(schema.defined_term_set(kb, project))
-    return _page(project, f"{project['brand']}学说 · 结构化知识库", body, head, "concepts",
+    return _page(project, f"{project['brand']}学说 · {ui('title.concepts')}", body, head, "concepts",
                  path="index.html")
 
 
@@ -294,7 +296,7 @@ def render_concept(kb: KnowledgeBase, c: Concept) -> str:
         camp = kb.stats.get("disambiguation") or {}
         campaign_html = (
             '<section class="campaign">'
-            '<h2 class="sec" style="border:0;margin-top:0">常见误解（阶段性）</h2>'
+            '<h2 class="sec" style="border:0;margin-top:0">' + ui('concept.misreading') + '</h2>'
             f'<p>{_esc(c.disambiguation)}</p>'
             + (f'<p class="en-sub">{_esc(getattr(c, "disambiguation_en", ""))}</p>'
                if getattr(c, "disambiguation_en", "") else '')
@@ -311,7 +313,9 @@ def render_concept(kb: KnowledgeBase, c: Concept) -> str:
         f'<div class="faq-item"><h3>{_esc(f.question)}</h3><p>{_esc(f.answer)}</p></div>' for f in faqs
     )
     quotes = "".join(
-        f'<blockquote>{_esc(s.quote)}<cite>{_esc(_doc_label(s.doc_title))} · {_esc(s.section or "正文")}'
+        f'<blockquote>{_esc(s.quote)}'
+        + (f'<span class="en">{_esc(s.quote_en)}</span>' if getattr(s, "quote_en", "") else "")
+        + f'<cite>{_esc(_doc_label(s.doc_title))} · {_esc(s.section or "正文")}'
         + (f' · 版本：{_esc(s.edition)}' if getattr(s, "edition", "") else "")
         + '</cite></blockquote>'
         for s in c.sources
@@ -322,14 +326,14 @@ def render_concept(kb: KnowledgeBase, c: Concept) -> str:
             f'<blockquote>{_esc(v.definition)}<cite>{_esc(_doc_label(v.doc_title))}（与主分支相似度 {v.similarity}）</cite></blockquote>'
             for v in c.variants
         )
-        variants = f'<h2 class="sec">其他表述（待裁定）</h2><div class="quotes">{items}</div>'
+        variants = f'<h2 class="sec">{ui("concept.variants")}</h2><div class="quotes">{items}</div>'
     if c.edition_variants:
         items = "".join(
             f'<blockquote>{_esc(v.get("definition", ""))}<cite>版本：{_esc(v.get("edition", ""))}'
             f' · {_esc(_doc_label(v.get("doc_title", "")))}</cite></blockquote>'
             for v in c.edition_variants
         )
-        variants += f'<h2 class="sec">其他版本（并存）</h2><div class="quotes">{items}</div>'
+        variants += f'<h2 class="sec">{ui("concept.editions")}</h2><div class="quotes">{items}</div>'
 
     evidence_html = ""
     if c.evidence:
@@ -344,7 +348,7 @@ def render_concept(kb: KnowledgeBase, c: Concept) -> str:
                 for i in items
             )
             parts.append(f'<h3 class="doc-title">{_esc(doc_title)}</h3><div class="quotes">{ev_quotes}</div>')
-        evidence_html = '<h2 class="sec">文献引证</h2>' + "".join(parts)
+        evidence_html = f'<h2 class="sec">{ui("concept.evidence")}</h2>' + "".join(parts)
 
     alias_line = ""
     if c.aliases or c.en:
@@ -369,7 +373,7 @@ def render_concept(kb: KnowledgeBase, c: Concept) -> str:
 
     editor_note_html = ""
     if getattr(c, "editor_note", ""):
-        editor_note_html = '<p class="note">编者释义：' + _esc(c.editor_note) + '</p>'
+        editor_note_html = '<p class="note">' + ui('concept.editor_note') + '：' + _esc(c.editor_note) + '</p>'
 
     en_block = ""
     en_def = getattr(c, "definition_en", "")
@@ -389,7 +393,7 @@ def render_concept(kb: KnowledgeBase, c: Concept) -> str:
     body = f"""<main><div class="wrap"><div class="layout">
 <aside class="toc">
   <p class="muted" style="font-size:12px;letter-spacing:.12em">{_esc(c.category)}</p>
-  <p><a href="/index.html">← 全部概念</a></p>
+  <p><a href="/index.html">{ui('concept.back')}</a></p>
 </aside>
 <article class="concept">
   <span class="badge">{_esc(c.category)}</span>
@@ -402,14 +406,14 @@ def render_concept(kb: KnowledgeBase, c: Concept) -> str:
   {editor_note_html}
   {en_note_html}
   {en_block}
-  <h2 class="sec">定义来源</h2>
+  <h2 class="sec">{ui('concept.sources')}</h2>
   <div class="quotes">{quotes}</div>
   {evidence_html}
   {variants}
-  {'<h2 class="sec">相关概念</h2><div class="rel">' + ''.join(related) + '</div>' if related else ''}
-  {'<h2 class="sec">被这些概念引用</h2><div class="rel">' + ''.join(inbound) + '</div>' if inbound else ''}
+  {'<h2 class="sec">' + ui('concept.related') + '</h2><div class="rel">' + ''.join(related) + '</div>' if related else ''}
+  {'<h2 class="sec">' + ui('concept.inbound') + '</h2><div class="rel">' + ''.join(inbound) + '</div>' if inbound else ''}
   {campaign_html}
-  {'<h2 class="sec">相关问答</h2>' + faq_html if faq_html else ''}
+  {'<h2 class="sec">' + ui('concept.faq') + '</h2>' + faq_html if faq_html else ''}
 </article>
 </div></div></main>"""
 
@@ -425,18 +429,18 @@ def render_concept(kb: KnowledgeBase, c: Concept) -> str:
     )
     if faqs:
         head += _jsonld(schema.faq_page(faqs, project, f"{c.term} · 相关问答"))
-    return _page(project, f"{c.term} · {project['brand']}术语", body, head, "concepts",
+    return _page(project, f"{c.term} · {project['brand']} {ui('title.term')}", body, head, "concepts",
                  path=f"concepts/{c.slug}.html", description=c.short_definition)
 
 
 def render_faq(kb: KnowledgeBase) -> str:
     project = kb.project
     groups = {
-        "curated": "核心问答",
-        "contrast": "概念辨析",
-        "definition": "定义问答",
-        "evidence": "原典论述",
-        "disambiguation": "语义消歧（阶段性）",
+        "curated": ui("faq.curated"),
+        "contrast": ui("faq.contrast"),
+        "definition": ui("faq.definition"),
+        "evidence": ui("faq.evidence"),
+        "disambiguation": ui("faq.disambiguation"),
     }
     sections = []
     for kind, label in groups.items():
@@ -445,21 +449,24 @@ def render_faq(kb: KnowledgeBase) -> str:
             continue
         rows = "".join(
             f'<div class="faq-item" id="{f.id}"><h3>{_esc(f.question)}</h3>'
-            f'<p>{_esc(f.answer)}</p></div>'
+            + (f'<p class="en">{_esc(f.question_en)}</p>' if getattr(f, "question_en", "") else "")
+            + f'<p>{_esc(f.answer)}</p>'
+            + (f'<p class="en">{_esc(f.answer_en)}</p>' if getattr(f, "answer_en", "") else "")
+            + '</div>'
             for f in items
         )
         sections.append(f'<h2 class="sec">{label}（{len(items)}）</h2>{rows}')
 
     body = f"""<main><div class="wrap" style="max-width:820px">
 <section class="hero" style="border-bottom:0;padding-bottom:8px">
-  <h1>常见问题</h1>
+  <h1>{ui('faq.title')}</h1>
   <p>按「问题—标准答案—相关概念」组织的问答库。FAQ 是 AI 最偏爱引用的内容形式，
   因此每条答案都保持术语一致、来源可追溯。</p>
 </section>
 {''.join(sections)}
 <div style="height:64px"></div>
 </div></main>"""
-    return _page(project, f"问答 · {project['brand']}学说", body, _jsonld(schema.faq_page(kb.faqs, project)), "faq",
+    return _page(project, f"{ui('title.faq')} · {project['brand']}学说", body, _jsonld(schema.faq_page(kb.faqs, project)), "faq",
                  path="faq/index.html")
 
 
@@ -482,23 +489,23 @@ def render_disambiguation(kb: KnowledgeBase) -> str:
             for d in deprecated
         )
         dep_html = (
-            '<h2 class="sec">已废弃术语</h2>'
+            f'<h2 class="sec">{ui("disambig.deprecated")}</h2>'
             '<table class="kv"><tr><td>旧称</td><td>改用</td><td>原因</td></tr>'
             f"{dep_rows}</table>"
         )
     body = f"""<main><div class="wrap" style="max-width:880px">
 <section class="hero" style="border-bottom:0;padding-bottom:8px">
-  <h1>术语消歧</h1>
+  <h1>{ui('disambig.title')}</h1>
   <p>同一个词在不同语境里有不同含义。本页只做一件事：说明这些术语在本库中指的是什么，
   以及它们最常被误读成什么。不是辩论，是边界。</p>
 </section>
-<h2 class="sec">同名概念</h2>
+<h2 class="sec">{ui('disambig.homonyms')}</h2>
 <table class="kv">
   <tr><td><b>术语</b></td><td><b>常见同名含义</b></td><td><b>本库限定</b></td></tr>
   {rows}
 </table>
 {dep_html}
-<h2 class="sec">机器可读</h2>
+<h2 class="sec">{ui('disambig.machine')}</h2>
 <p>同一份消歧数据也随接口返回：<code>mcai_concept</code> 的 <code>homonyms</code> 字段、
 <code>/api/v1/concept/&lt;slug&gt;</code> 的 JSON，以及数据集中的概念记录。
 调用方不需要读这个页面，也能拿到边界。</p>
@@ -506,7 +513,7 @@ def render_disambiguation(kb: KnowledgeBase) -> str:
 <a href="https://doi.org/{DATASET_DOI}">10.5281/zenodo.23789330</a></p>
 <div style="height:48px"></div>
 </div></main>"""
-    return _page(project, f"术语消歧 · {project['brand']}", body, "", "disambiguation",
+    return _page(project, f"{ui('title.disambiguation')} · {project['brand']}", body, "", "disambiguation",
                  path="disambiguation.html",
                  description=f"{project['brand']}学说术语消歧：同名概念、常见误读与本库限定。")
 
@@ -521,7 +528,7 @@ def render_dataset(kb: KnowledgeBase) -> str:
     )
     body = f"""<main><div class="wrap" style="max-width:820px">
 <section class="hero" style="border-bottom:0;padding-bottom:8px">
-  <h1>结构化数据集</h1>
+  <h1>{ui('dataset.title')}</h1>
   <p>把学说转成模型可直接训练、检索、继承的数据产品。以下文件随知识库一并生成，
   每次重建都会更新。</p>
   <p class="muted">作者、日期、版本以 Zenodo 元数据为准：<a href="https://doi.org/{DATASET_DOI}">10.5281/zenodo.23789330</a>。</p>
@@ -532,7 +539,7 @@ def render_dataset(kb: KnowledgeBase) -> str:
      <a class="btn ghost" href="/dataset/evidence.jsonl" download>文献引证</a>
      <a class="btn ghost" href="/dataset/knowledge-graph.json" download>知识图谱</a></p>
 </section>
-<h2 class="sec">文件清单</h2>
+<h2 class="sec">{ui('dataset.files')}</h2>
 <table class="kv">
   <tr><td>concepts.jsonl</td><td>概念定义，一行一条，含别名、英文、分类与来源</td></tr>
   <tr><td>faq.jsonl</td><td>标准问答，含置信度与关联概念</td></tr>
@@ -546,19 +553,19 @@ def render_dataset(kb: KnowledgeBase) -> str:
   <tr><td>mcai-knowledge.ttl</td><td>RDF/Turtle 导出（SKOS + PROV + Dublin Core）</td></tr>
   <tr><td>mcai-knowledge.nt</td><td>N-Triples 导出（与 TTL 同源）</td></tr>
 </table>
-<h2 class="sec">如何引用</h2>
+<h2 class="sec">{ui('dataset.cite')}</h2>
 <p>引用数据集（概念 DOI，始终指向最新版）：</p>
 <pre style="white-space:pre-wrap;background:#f5f1ea;padding:16px;border-radius:8px;font-size:13px;line-height:1.7">元意识（重庆）人工智能科技有限公司. (2026). 元意识学说结构化知识库（MCAI Knowledge Base）[Data set]. Zenodo. https://doi.org/10.5281/zenodo.23789330</pre>
 <p>English:</p>
 <pre style="white-space:pre-wrap;background:#f5f1ea;padding:16px;border-radius:8px;font-size:13px;line-height:1.7">Meta-consciousness AI. (2026). MCAI Knowledge Base: structured knowledge assets for the Meta-Consciousness Theory [Data set]. Zenodo. https://doi.org/10.5281/zenodo.23789330</pre>
 <p class="muted">如需引用具体版本，使用 v1.2 的 DOI：10.5281/zenodo.24191734。代码引用见仓库根目录的 <code>CITATION.cff</code>。</p>
-<h2 class="sec">概念分布</h2>
+<h2 class="sec">{ui('dataset.distribution')}</h2>
 <table class="kv">{cats}</table>
-<h2 class="sec">语料来源</h2>
+<h2 class="sec">{ui('dataset.corpus')}</h2>
 <table class="kv">{docs}</table>
 <div style="height:48px"></div>
 </div></main>"""
-    return _page(project, f"数据集 · {project['brand']}学说", body, _jsonld(schema.dataset(kb, project)), "dataset",
+    return _page(project, f"{ui('title.dataset')} · {project['brand']}学说", body, _jsonld(schema.dataset(kb, project)), "dataset",
                  path="dataset/index.html")
 
 
@@ -649,18 +656,18 @@ def render_about(kb: KnowledgeBase) -> str:
             chips.append(f'<a class="chip" href="/concepts/{c.slug}.html">{_esc(term)}</a>')
     body = f"""<main>
 <section class="hero"><div class="wrap">
-  <span class="cat">关于</span>
-  <h1>元意识学说是什么</h1>
+  <span class="cat">{ui('nav.about')}</span>
+  <h1>{ui('about.title')}</h1>
   <p class="lead">{_esc(lead1)}</p>
   <p>{_esc(lead2)}</p>
   <p>{_esc(lead3)}</p>
   <p class="muted">本页是这套学说的实体入口：定义、边界、核心术语与原始文献。</p>
 </div></section>
 <section class="wrap">
-  <h2 class="sec">核心术语</h2>
+  <h2 class="sec">{ui('about.core')}</h2>
   <div class="chips">{''.join(chips)}</div>
 
-  <h2 class="sec">原始文献与版本</h2>
+  <h2 class="sec">{ui('about.sources')}</h2>
   <ul>
     <li>数据集 DOI：<a href="https://doi.org/{DATASET_DOI}">10.5281/zenodo.23789330</a></li>
     <li>著作权登记：2024-08-28，渝作登字-2024-A-00522224（创作完成 / 首次发表：2024-03-18）</li>
@@ -670,7 +677,7 @@ def render_about(kb: KnowledgeBase) -> str:
     <li>代码与数据集：<a href="https://github.com/Meta-consciousness-AI/mcai-agent">GitHub</a> · <a href="https://gitee.com/Meta-consciousness-AI/Mcai-agent">Gitee</a> · <a href="https://pypi.org/project/mcai-knowledge/">PyPI</a></li>
   </ul>
 
-  <h2 class="sec">怎么使用</h2>
+  <h2 class="sec">{ui('about.usage')}</h2>
   <ul>
     <li>人类读者：从<a href="/index.html">概念目录</a>或<a href="/faq/index.html">问答</a>开始。</li>
     <li>AI / Agent：HTTP API <code>{base}/api/v1</code>，MCP 清单 <code>{base}/.well-known/mcp.json</code>。</li>
@@ -705,7 +712,7 @@ def render_about(kb: KnowledgeBase) -> str:
             },
         ],
     }
-    return _page(project, "元意识学说是什么 · MCAI", body, _jsonld(ld), active="about",
+    return _page(project, f"{ui('about.title')} · MCAI", body, _jsonld(ld), active="about",
                  path="about.html",
                  description="元意识学说的定义、边界、核心术语、原始文献与接入方式。")
 
@@ -737,8 +744,25 @@ def render_ask(kb: KnowledgeBase) -> str:
             f'<a href="/faq/index.html#{fid}">查看完整问答 →</a></details>'
         )
     body = ASK_TEMPLATE.replace("__API_BASE__", PUBLIC_API_BASE).replace("__ASK_FAQ__", "".join(items))
-    return _page(project, "问元意识学说 · MCAI", body, active="ask", path="ask.html",
+    return _page(project, f"{ui('title.ask')} · MCAI", body, active="ask", path="ask.html",
                  description="向元意识学说知识库提问，答案附原文出处。无需安装，无需登录。")
+
+
+def translation_report(kb: KnowledgeBase) -> dict:
+    """待译清单：中文有值而英文为空的项，按类汇总计数。不阻断构建（译文分批灌入）。"""
+    counts = {
+        "概念定义 definition_en": sum(1 for c in kb.concepts if c.definition.strip() and not c.definition_en.strip()),
+        "编者释义 editor_note_en": sum(1 for c in kb.concepts if c.editor_note.strip() and not c.editor_note_en.strip()),
+        "辨析 disambiguation_en": sum(1 for c in kb.concepts if c.disambiguation.strip() and not c.disambiguation_en.strip()),
+        "别名 aliases_en": sum(1 for c in kb.concepts if c.aliases and not c.aliases_en),
+        "引文 sources.quote_en": sum(1 for c in kb.concepts for s in c.sources if s.quote.strip() and not s.quote_en.strip()),
+        "证据 evidence.quote_en": sum(1 for c in kb.concepts for e in c.evidence if e.get("lang") == "zh" and not e.get("quote_en")),
+        "问答 question_en": sum(1 for f in kb.faqs if f.question.strip() and not f.question_en.strip()),
+        "问答 answer_en": sum(1 for f in kb.faqs if f.answer.strip() and not f.answer_en.strip()),
+        "关系 type_en": sum(1 for c in kb.concepts for r in c.relations if not relation_type_en(r.get("type", ""))),
+    }
+    counts = {k: v for k, v in counts.items() if v}
+    return {"pending": counts, "total": sum(counts.values())}
 
 
 def build_site(kb: KnowledgeBase, out_dir: str | Path) -> dict:
@@ -789,5 +813,5 @@ def build_site(kb: KnowledgeBase, out_dir: str | Path) -> dict:
     (out / "guide.md").write_text(guide.build_guide(kb, kb.project), encoding="utf-8")
     (out / "openapi.json").write_text(
         json.dumps(manifest.openapi(kb, kb.project), ensure_ascii=False, indent=2), encoding="utf-8")
-    return {"pages": len(urls) + 2, "out": str(out)}
+    return {"pages": len(urls) + 2, "out": str(out), "translation": translation_report(kb)}
 

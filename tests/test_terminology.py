@@ -127,5 +127,40 @@ class EnglishFieldsTest(unittest.TestCase):
         self.assertNotIn("一句话定义", html2)
 
 
+class BilingualUiTest(unittest.TestCase):
+    """界面文案双语：中文 / English 并列，中文在前；页脚四行都要有英文。"""
+
+    @classmethod
+    def setUpClass(cls):
+        cls.kb = load(ROOT)
+        from mcai.pipeline import kb_from_payload
+        cls.kbobj = kb_from_payload(cls.kb.payload)
+
+    def test_ui_strings_are_bilingual(self):
+        from mcai.i18n import UI, ui
+        self.assertGreaterEqual(len(UI), 40)
+        for key, (zh, en) in UI.items():
+            self.assertTrue(zh, key)
+            self.assertTrue(en, f"{key} 缺英文")
+            self.assertEqual(ui(key), f"{zh} / {en}")
+
+    def test_nav_and_footer_render_english(self):
+        html = site.render_index(self.kbobj)
+        for nav in ("概念 / Concepts", "提问 / Ask", "关于 / About", "数据集 / Dataset"):
+            self.assertIn(nav, html)
+        footer = html[html.index('<footer'):]
+        self.assertIn("Meta-Consciousness AI (Chongqing) Co., Ltd.", footer)
+        self.assertIn("crawled and cited by AI", footer)
+        self.assertIn("CC BY-NC-SA 4.0", footer)
+        self.assertIn("Dataset DOI", footer)
+        self.assertIn("Preprint DOI", footer)
+
+    def test_relation_types_have_english(self):
+        from mcai.i18n import RELATION_TYPE_EN
+        types = {r["type"] for c in self.kb.concepts for r in (c.get("relations") or [])}
+        missing = sorted(t for t in types if not RELATION_TYPE_EN.get(t))
+        self.assertFalse(missing, f"缺 type_en：{missing}")
+
+
 if __name__ == "__main__":
     unittest.main()
