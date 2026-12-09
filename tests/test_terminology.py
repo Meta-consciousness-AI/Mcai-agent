@@ -84,23 +84,19 @@ class EnglishFieldsTest(unittest.TestCase):
     def setUpClass(cls):
         cls.kb = load(ROOT)
 
-    def test_english_fields_follow_chinese(self):
-        # 英文与中文一一对应：中文有哪几件，英文就该有哪几件。
-        # 辨析不是必有的（作者 2026-12-09 定），中文没有辨析时英文也应为空。
-        # 尚未翻译的词条（三个英文字段全空）不在此限——译文是逐条推进的。
+    def test_english_never_orphaned(self):
+        # 译文必须在中文之后：有英文而中文为空 → 一定出错。
+        # 反向（中文有、英文还没灌）在分批推进期间允许存在，由构建时的「待译清单」统计，
+        # 等 563 项清零后自然全部对应（作者 2026-12-09 定：英文分批机译、不审校）。
         pairs = (("definition", "definition_en"),
                  ("editor_note", "editor_note_en"),
                  ("disambiguation", "disambiguation_en"))
         for c in self.kb.concepts:
-            if not any((c.get(en) or "").strip() for _, en in pairs):
-                continue
             for zh, en in pairs:
                 zh_v = (c.get(zh) or "").strip()
                 en_v = (c.get(en) or "").strip()
-                if zh_v:
-                    self.assertTrue(en_v, f"{c.get('term')} 缺 {en}")
-                else:
-                    self.assertFalse(en_v, f"{c.get('term')} 的 {zh} 为空，{en} 也该为空")
+                if en_v:
+                    self.assertTrue(zh_v, f"{c.get('term')} 有 {en} 却没有 {zh}")
 
     def _kb_with_en(self, term: str) -> object:
         payload = json.loads((ROOT / "data" / "kb.json").read_text(encoding="utf-8"))
