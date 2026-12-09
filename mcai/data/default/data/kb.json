@@ -5088,14 +5088,14 @@
       "category": "序生体系",
       "definition": "从宇宙演化序列中涌现生成。",
       "definition_type": "quote",
-      "editor_note": "条件具备才涌现生成，不是「按顺序做」；与生态学的『群落演替』无关。",
+      "editor_note": "这里的「序」指演化序列、次第，不是「按顺序出现」；条件具备才涌现生成，不具备就不会出现。",
       "short_definition": "从宇宙演化序列中涌现生成。",
       "aliases": [],
       "tags": [],
       "kind": "core",
       "parent": "",
       "parent_id": "",
-      "disambiguation": "它指宇宙演化序列中的涌现生成，不是生态学意义上的群落演替。",
+      "disambiguation": "",
       "status": "ok",
       "issues": [],
       "sources": [
@@ -5200,7 +5200,7 @@
       ],
       "definition_en": "Emergent generation from the cosmic evolutionary sequence.",
       "editor_note_en": "Generation arises only when the conditions are ripe; it does not mean “doing things in order”, and has nothing to do with ecological succession.",
-      "disambiguation_en": "It refers to emergent generation within the cosmic evolutionary sequence, not to community succession in ecology."
+      "disambiguation_en": ""
     },
     {
       "id": "scale-face",
