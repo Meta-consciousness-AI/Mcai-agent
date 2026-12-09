@@ -8,7 +8,8 @@ from pathlib import Path
 
 from . import guide, manifest, ordering, schema
 from .ask_template import ASK_TEMPLATE
-from .i18n import EN_NOTE_EN, EN_NOTE_ZH, DEFINITION_EN_DECLARATION, STATEMENT
+from .i18n import (EN_NOTE_EN, EN_NOTE_ZH, DEFINITION_EN_DECLARATION,
+                   DEFINITION_EN_DECLARATION_EN, STATEMENT)
 from .extract import Concept, KnowledgeBase
 
 DATASET_DOI = "10.5281/zenodo.23789330"
@@ -378,7 +379,8 @@ def render_concept(kb: KnowledgeBase, c: Concept) -> str:
     en_def_html = ""
     if en_def:
         en_def_html = (f'<p class="en-def">{_esc(en_def)}</p>'
-                       f'<p class="en-decl">{_esc(DEFINITION_EN_DECLARATION)}</p>')
+                       f'<p class="en-decl">{_esc(DEFINITION_EN_DECLARATION)}<br>'
+                       f'{_esc(DEFINITION_EN_DECLARATION_EN)}</p>')
     en_note_html = ""
     if en_note:
         en_note_html = f'<p class="en-sub"><b>Editor’s gloss:</b> {_esc(en_note)}</p>'

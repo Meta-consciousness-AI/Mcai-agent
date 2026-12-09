@@ -6,7 +6,8 @@ import json
 from pathlib import Path
 
 from .extract import KnowledgeBase
-from .i18n import EN_NOTE_EN, EN_NOTE_ZH, DEFINITION_EN_DECLARATION
+from .i18n import (EN_NOTE_EN, EN_NOTE_ZH, DEFINITION_EN_DECLARATION,
+                   DEFINITION_EN_DECLARATION_EN)
 
 SYSTEM_PROMPT = (
     "你是「元意识学说」的知识助手。回答时严格使用学说自身的术语体系："
@@ -40,6 +41,7 @@ def export(kb: KnowledgeBase, out_dir: str | Path) -> dict:
             "definition": c.definition,
             "definition_en": c.definition_en,
             "definition_en_note": DEFINITION_EN_DECLARATION if c.definition_en else "",
+            "definition_en_note_en": DEFINITION_EN_DECLARATION_EN if c.definition_en else "",
             "editor_note": c.editor_note,
             "editor_note_en": c.editor_note_en,
             "disambiguation": c.disambiguation,
