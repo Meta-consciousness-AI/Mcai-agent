@@ -267,3 +267,5 @@ powershell -ExecutionPolicy Bypass -File deploy\push-gitee.ps1              # Gi
 - **系统**：WPS 云服务 `wpscloudsvr` 已禁用（UAC 反复弹窗的根因），可逆。
 - **三端**：本地 = Gitee = `2273a35`；GitHub 差 23 条，等管理员窗口。
 
+- **本轮压缩**：交接文件 `docs/执行回执/2026-12-10-压缩交接.md`（六类事实 + **八条作废** + 三问 + 压缩后第一句）；顺序改为四模块、存档定名「公共元知库」、许可分层、指令在途管理，均在该文件与各自规范里。
+
