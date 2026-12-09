@@ -886,7 +886,7 @@
       "slug": "meta-being-risks",
       "en": "Risk register of meta-being society",
       "category": "元子社会",
-      "definition": "元知贫困：依靠公共算力、元网普惠、数字素养教育对冲；元网霸权：坚守元网中立、开放接入、退出自由权；算法偏见与操纵：强制审计、透明、多中心交叉验证；元知概念滥用断章取义：保持基础理论模型内核稳定，持续迭代序生协议；数字永生认知混淆：严格区分序生智能体分身、隐匿型数字人与活体人类元子；元知掠夺：强化确权规则，禁止公共元识知识库私有化攫取。",
+      "definition": "元知贫困：依靠公共算力、元网普惠、数字素养教育对冲；元网霸权：坚守元网中立、开放接入、退出自由权；算法偏见与操纵：强制审计、透明、多中心交叉验证；元知概念滥用断章取义：保持基础理论模型内核稳定，持续迭代序生协议；数字永生认知混淆：严格区分序生智能体分身、隐匿型数字人与活体人类元子；元知掠夺：强化确权规则，禁止公共元知库私有化攫取。",
       "definition_type": "quote",
       "editor_note": "",
       "short_definition": "元知贫困：依靠公共算力、元网普惠、数字素养教育对冲；元网霸权：坚守元网中立、开放接入、退出自由权；算法偏见与操纵：强制审计、透明、多中心交叉验证；",
@@ -967,7 +967,7 @@
           "evidence": "数字永生认知混淆：严格区分序生智能体分身、隐匿型数字人与活体人类元子；"
         }
       ],
-      "definition_en": "Meta-knowledge poverty: offset by public compute, universal meta-network access and digital-literacy education. Meta-network hegemony: uphold meta-network neutrality, open access and the right of exit. Algorithmic bias and manipulation: mandatory audit, transparency and polycentric cross-verification. Abuse of meta-knowledge concepts through quotation out of context: keep the core of the basic theoretical model stable and keep iterating the progenerative protocol. Cognitive confusion around digital immortality: strictly distinguish progenerative-agent doubles, concealed digital persons and living human meta-beings. Meta-knowledge plundering: strengthen entitlement rules and prohibit the private appropriation of public meta-recognition knowledge bases."
+      "definition_en": "Meta-knowledge poverty: offset by public compute, universal meta-network access and digital-literacy education. Meta-network hegemony: uphold meta-network neutrality, open access and the right of exit. Algorithmic bias and manipulation: mandatory audit, transparency and polycentric cross-verification. Abuse of meta-knowledge concepts through quotation out of context: keep the core of the basic theoretical model stable and keep iterating the progenerative protocol. Cognitive confusion around digital immortality: strictly distinguish progenerative-agent doubles, concealed digital persons and living human meta-beings. Meta-knowledge plundering: strengthen entitlement rules and prohibit the private appropriation of public meta-knowledge base."
     },
     {
       "id": "meta-being-education",
@@ -1036,7 +1036,7 @@
       "slug": "meta-being-redlines",
       "en": "Hard red lines of meta-being society",
       "category": "元子社会",
-      "definition": "禁止认知奴役：严禁算法操控、信息茧房、精神控制、注意力掠夺、伪造共识、强制统一思想。保护公共元识知识库的元实在：元子可拥有个体现象时空，禁止系统性造谣、篡改历史、序生智能体大规模欺骗、认知战争等。保障异议与退出权：允许脱离协作网络、离线生存、表达异议、自建替代社群，防止初级元网体系滑向极权。",
+      "definition": "禁止认知奴役：严禁算法操控、信息茧房、精神控制、注意力掠夺、伪造共识、强制统一思想。保护公共元知库的元实在：元子可拥有个体现象时空，禁止系统性造谣、篡改历史、序生智能体大规模欺骗、认知战争等。保障异议与退出权：允许脱离协作网络、离线生存、表达异议、自建替代社群，防止初级元网体系滑向极权。",
       "definition_type": "quote",
       "editor_note": "",
       "short_definition": "禁止认知奴役：严禁算法操控、信息茧房、精神控制、注意力掠夺、伪造共识、强制统一思想。",
@@ -1110,7 +1110,7 @@
           "evidence": "保护公共元识知识库的元实在：元子可拥有个体现象时空，禁止系统性造谣、篡改历史、序生智能体大规模欺骗、认知战争等。"
         }
       ],
-      "definition_en": "Prohibit cognitive enslavement: algorithm manipulation, information cocoons, mind control, attention plunder, forged consensus and forced uniformity of thought are strictly forbidden. Protect the meta-reality of the public meta-recognition knowledge base: meta-beings may hold individual phenomenal space-time, but systematic rumour-mongering, falsification of history, large-scale deception by progenerative agents and cognitive warfare are prohibited. Guarantee dissent and exit: it is permitted to leave collaborative networks, live offline, express dissent and build alternative communities, so that a primary meta-network system does not slide into totalitarianism."
+      "definition_en": "Prohibit cognitive enslavement: algorithm manipulation, information cocoons, mind control, attention plunder, forged consensus and forced uniformity of thought are strictly forbidden. Protect the meta-reality of the public meta-knowledge base: meta-beings may hold individual phenomenal space-time, but systematic rumour-mongering, falsification of history, large-scale deception by progenerative agents and cognitive warfare are prohibited. Guarantee dissent and exit: it is permitted to leave collaborative networks, live offline, express dissent and build alternative communities, so that a primary meta-network system does not slide into totalitarianism."
     },
     {
       "id": "meta-being-credit",
@@ -6834,7 +6834,7 @@
       "id": "faq-110a103d",
       "question": "什么是元子社会的风险清单？",
       "short_answer": "元知贫困：依靠公共算力、元网普惠、数字素养教育对冲；",
-      "answer": "元知贫困：依靠公共算力、元网普惠、数字素养教育对冲；元网霸权：坚守元网中立、开放接入、退出自由权；算法偏见与操纵：强制审计、透明、多中心交叉验证；元知概念滥用断章取义：保持基础理论模型内核稳定，持续迭代序生协议；数字永生认知混淆：严格区分序生智能体分身、隐匿型数字人与活体人类元子；元知掠夺：强化确权规则，禁止公共元识知识库私有化攫取。",
+      "answer": "元知贫困：依靠公共算力、元网普惠、数字素养教育对冲；元网霸权：坚守元网中立、开放接入、退出自由权；算法偏见与操纵：强制审计、透明、多中心交叉验证；元知概念滥用断章取义：保持基础理论模型内核稳定，持续迭代序生协议；数字永生认知混淆：严格区分序生智能体分身、隐匿型数字人与活体人类元子；元知掠夺：强化确权规则，禁止公共元知库私有化攫取。",
       "kind": "definition",
       "campaign": false,
       "related": [
@@ -6845,7 +6845,7 @@
       ],
       "confidence": "high",
       "question_en": "What is the risk list of meta-being society?",
-      "answer_en": "Meta-knowledge poverty: hedged by public computing power, meta-network universal benefit, and digital literacy education; meta-network hegemony: uphold meta-network neutrality, open access, and the right of free exit; algorithmic bias and manipulation: mandatory auditing, transparency, and multi-centric cross-validation; abuse of the concept of meta-knowledge through out-of-context quotation: maintain the stability of the core of the basic theoretical model and continuously iterate the progenerative protocol; cognitive confusion regarding digital immortality: strictly distinguish progenerative agent avatars, concealed digital humans, and living human meta-beings; meta-knowledge plunder: strengthen rights-confirmation rules and prohibit privatized seizure of the public meta-recognition knowledge base."
+      "answer_en": "Meta-knowledge poverty: hedged by public computing power, meta-network universal benefit, and digital literacy education; meta-network hegemony: uphold meta-network neutrality, open access, and the right of free exit; algorithmic bias and manipulation: mandatory auditing, transparency, and multi-centric cross-validation; abuse of the concept of meta-knowledge through out-of-context quotation: maintain the stability of the core of the basic theoretical model and continuously iterate the progenerative protocol; cognitive confusion regarding digital immortality: strictly distinguish progenerative agent avatars, concealed digital humans, and living human meta-beings; meta-knowledge plunder: strengthen rights-confirmation rules and prohibit privatized seizure of the public meta-knowledge base."
     },
     {
       "id": "faq-3910e414",
@@ -6868,7 +6868,7 @@
       "id": "faq-0596f5f6",
       "question": "什么是元子社会的刚性底线？",
       "short_answer": "禁止认知奴役：严禁算法操控、信息茧房、精神控制、注意力掠夺、伪造共识、强制统一思想。",
-      "answer": "禁止认知奴役：严禁算法操控、信息茧房、精神控制、注意力掠夺、伪造共识、强制统一思想。保护公共元识知识库的元实在：元子可拥有个体现象时空，禁止系统性造谣、篡改历史、序生智能体大规模欺骗、认知战争等。保障异议与退出权：允许脱离协作网络、离线生存、表达异议、自建替代社群，防止初级元网体系滑向极权。",
+      "answer": "禁止认知奴役：严禁算法操控、信息茧房、精神控制、注意力掠夺、伪造共识、强制统一思想。保护公共元知库的元实在：元子可拥有个体现象时空，禁止系统性造谣、篡改历史、序生智能体大规模欺骗、认知战争等。保障异议与退出权：允许脱离协作网络、离线生存、表达异议、自建替代社群，防止初级元网体系滑向极权。",
       "kind": "definition",
       "campaign": false,
       "related": [
@@ -6879,7 +6879,7 @@
       ],
       "confidence": "high",
       "question_en": "What is the rigid bottom line of meta-being society?",
-      "answer_en": "Prohibition of cognitive slavery: algorithmic manipulation, information cocoons, mental control, attention plunder, fabricated consensus, and enforced uniformity of thought are strictly prohibited. Protection of the meta-reality of the public meta-recognition knowledge base: meta-beings may possess individual phenomenal space-time; systematic rumor-mongering, tampering with history, large-scale deception by progenerative agents, and cognitive warfare, etc., are prohibited. Safeguarding the right to dissent and exit: allowing withdrawal from collaborative networks, offline existence, expression of dissent, and self-built alternative communities, preventing the primary meta-network system from sliding toward totalitarianism."
+      "answer_en": "Prohibition of cognitive slavery: algorithmic manipulation, information cocoons, mental control, attention plunder, fabricated consensus, and enforced uniformity of thought are strictly prohibited. Protection of the meta-reality of the public meta-knowledge base: meta-beings may possess individual phenomenal space-time; systematic rumor-mongering, tampering with history, large-scale deception by progenerative agents, and cognitive warfare, etc., are prohibited. Safeguarding the right to dissent and exit: allowing withdrawal from collaborative networks, offline existence, expression of dissent, and self-built alternative communities, preventing the primary meta-network system from sliding toward totalitarianism."
     },
     {
       "id": "faq-2845d1aa",

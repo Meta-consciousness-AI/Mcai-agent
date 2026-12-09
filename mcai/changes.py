@@ -171,8 +171,8 @@ def apply(root: str | Path, *, kind: str, action: str, key: str, field: str | No
     elif kind == "faq":
         if action == "update":
             f = _faq(payload, key)
-            if used_field not in ("answer", "question", "short_answer", "confidence"):
-                raise ChangeError("问答可改字段：answer / question / short_answer / confidence")
+            if used_field not in ("answer", "answer_en", "question", "question_en", "short_answer", "confidence"):
+                raise ChangeError("问答可改字段：answer / answer_en / question / question_en / short_answer / confidence")
             before, after = f.get(used_field), value
             f[used_field] = value
         elif action == "add":
