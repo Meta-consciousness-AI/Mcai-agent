@@ -76,6 +76,7 @@ def kb_from_payload(payload: dict) -> KnowledgeBase:
                 char_end=int(s.get("char_end", -1) if s.get("char_end") is not None else -1),
                 origin=s.get("origin", "corpus"),
                 edition=s.get("edition", ""),
+                quote_en=s.get("quote_en", ""),
             )
             for s in c.get("sources", [])
         ]
