@@ -17,10 +17,11 @@ class KnowledgeTest(unittest.TestCase):
         cls.kb = knowledge.load(ROOT)
 
     def test_resolve_alias_and_slug(self) -> None:
-        # 2026-12-10 作者定：元意识只留两个别名，「MCAI」是团队简称、不是概念别名。
+        # MCAI 是这套学说/团队的英文简写（作者 2026-12-10 定：保留在别名里，搜得到）。
+        self.assertEqual(self.kb.resolve("MCAI")["term"], "元意识")
+        self.assertEqual(self.kb.resolve("mcai")["term"], "元意识")
         self.assertEqual(self.kb.resolve("元意识学说")["term"], "元意识")
         self.assertEqual(self.kb.resolve("Meta-Consciousness Theory")["term"], "元意识")
-        self.assertIsNone(self.kb.resolve("MCAI"))
         self.assertEqual(self.kb.resolve("meta-consciousness")["term"], "元意识")
         self.assertEqual(self.kb.resolve("元意识")["term"], "元意识")
         self.assertIsNone(self.kb.resolve("不存在的术语"))

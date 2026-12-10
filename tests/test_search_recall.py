@@ -23,8 +23,8 @@ class SearchRecallTest(unittest.TestCase):
         self.assertEqual(self.top("元识？"), "元识")
 
     def test_fullwidth_alias(self):
-        # 2026-12-10 作者定：元意识的别名去掉「MCAI」，全角归一化改用「AI序生体」验证。
-        self.assertEqual(self.top("ＡＩ序生体"), "序生智能体")
+        # 全角 ＭＣＡＩ 要归一化成 MCAI 并落到元意识（别名，作者 2026-12-10 定保留）。
+        self.assertEqual(self.top("ＭＣＡＩ"), "元意识")
 
     def test_english_name(self):
         self.assertEqual(self.top("meta-recognition"), "元识")

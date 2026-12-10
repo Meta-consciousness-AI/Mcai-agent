@@ -73,6 +73,9 @@ class Knowledge:
         for c in self.concepts:
             for a in c.get("aliases") or []:
                 self._alias.setdefault(a, c)
+                # 别名里可能有拉丁字母（MCAI），也登记小写，免得 API 传小写解析不到
+                if a.lower() != a:
+                    self._alias.setdefault(a.lower(), c)
         self._faq_grams = [(f, _bigrams(f["question"])) for f in self.faqs]
         self._concept_grams = {
             c["slug"]: (_bigrams(_norm(c["term"])), _bigrams(_norm(c.get("definition", ""))))
