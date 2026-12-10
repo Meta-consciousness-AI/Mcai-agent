@@ -12,6 +12,7 @@
 from __future__ import annotations
 
 import json
+import re
 from datetime import datetime
 from pathlib import Path
 
@@ -21,6 +22,25 @@ LOG_REL = Path("docs") / "变更记录" / "kb.jsonl"
 
 KINDS = ("term", "faq", "relation")
 ACTIONS = ("add", "update", "delete")
+
+# 这几类字段在库里是字符串列表；--value 传 JSON 数组或分隔字符串都可以。
+LIST_FIELDS = ("aliases", "aliases_en", "tags")
+
+
+def _coerce(field: str, value):
+    """把命令行给的字符串转成库里应有的类型（目前只有列表字段需要）。"""
+    if field in LIST_FIELDS and isinstance(value, str):
+        text = value.strip()
+        if text.startswith("["):
+            try:
+                parsed = json.loads(text)
+            except ValueError:
+                parsed = None
+            if isinstance(parsed, list):
+                return [str(x).strip() for x in parsed if str(x).strip()]
+        return [p.strip() for p in re.split(r"[,，、;；]", text) if p.strip()]
+    return value
+
 
 
 class ChangeError(Exception):
@@ -135,15 +155,15 @@ def apply(root: str | Path, *, kind: str, action: str, key: str, field: str | No
             if used_field not in ("definition", "short_definition", "editor_note",
                                   "definition_en", "editor_note_en",
                                   "disambiguation", "disambiguation_en",
-                                  "aliases_en", "review_status", "review_replaced_by",
+                                  "aliases", "aliases_en", "review_status", "review_replaced_by",
                                   "library", "license", "category", "en"):
                 raise ChangeError(
                     "术语可改字段：definition / short_definition / editor_note / "
                     "definition_en / editor_note_en / disambiguation / disambiguation_en / "
-                    "aliases_en / review_status / review_replaced_by / library / license / "
+                    "aliases / aliases_en / review_status / review_replaced_by / library / license / "
                     "category / en")
-            before, after = c.get(used_field), value
-            c[used_field] = value
+            before, after = c.get(used_field), _coerce(used_field, value)
+            c[used_field] = after
         elif action == "add":
             if not value:
                 raise ChangeError("新增术语需要 --value 作为定义")

@@ -3721,18 +3721,17 @@
       "category": "元意识体系",
       "definition": "元意识是宇宙的本源，不可描述。大致可以用无形无相、不生不灭、不善不恶、无始无终来进行辅助认知。",
       "definition_type": "quote",
-      "editor_note": "",
+      "editor_note": "「不可描述」是指无法被穷尽，被定义表述，具有不可穿透性；无形无相、不生不灭、不善不恶、无始无终只是辅助认知的部分维度，不是本源属性。",
       "short_definition": "元意识是宇宙的本源，不可描述。大致可以用无形无相、不生不灭、不善不恶、无始无终来进行辅助认知。",
       "aliases": [
         "元意识学说",
-        "Meta-Consciousness Theory",
-        "MCAI"
+        "Meta-Consciousness Theory"
       ],
       "tags": [],
       "kind": "core",
       "parent": "",
       "parent_id": "",
-      "disambiguation": "元意识不是心理学所说的元认知或元觉察，而是本体论意义上的宇宙本源。",
+      "disambiguation": "元意识不是心理学所说的元认知或元觉察，而是本体论意义上的本源。",
       "status": "ok",
       "issues": [],
       "sources": [
@@ -3848,7 +3847,7 @@
         "Meta-Consciousness Theory",
         "MCAI"
       ],
-      "review_status": "unreviewed",
+      "review_status": "final",
       "library": "mcai",
       "license": ""
     },
