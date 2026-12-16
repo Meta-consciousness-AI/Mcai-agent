@@ -75,7 +75,34 @@ Enable-ScheduledTask -TaskName "WpsUpdateTask_HP"
    - 把坏的服务注册改指到现有路径（`sc.exe config wpscloudsvr binPath= ...`）或删掉它（`sc.exe delete wpscloudsvr`）；
    - 或者一次性点「是」让它修好，之后不再弹（代价：云服务常驻、以系统账户运行）。
 
+## 七、2026-12-16 下午：停用被恢复了
+
+作者管理员窗口查询（12-16）：
+
+- `Get-ScheduledTask -TaskName "WpsUpdateTask_HP"` → **State = Ready**（12-10 曾为 Disabled）。**停用被恢复了**——时间上与 12-15 那次更新吻合（`install.ini` 12-15 16:30 被改、安装目录 16:56 更新）。
+- 按「动作」筛全部计划任务，匹配到的仍只有 `WpsUpdateTask_HP` 一条（Action = `C:\WPS Office\12.1.0.24657\wtoolex\wpsupdate.exe -from=task -source=task`）。
+
+**文件描述核对（`0001` 沙箱只读，12-16）：**
+
+| 程序 | 文件描述 |
+|---|---|
+| `...\wtoolex\wpsupdate.exe` | WPS Office Expansion tool |
+| `...\office6\wpscloudsvr.exe` | WPS Office service program for service such as login and Cloud storage |
+
+**弹窗里那句「WPS服务程序，提供账号登录、云存储等服务」与后一行对得上**，与更新程序对不上 → 弹窗主体仍是 `wpscloudsvr.exe`。
+
+**推断（还没验证）**：链路是「计划任务 → 更新程序 → 安装或修复云服务 → `wpscloudsvr.exe` 请求提权 → UAC」。这能解释"平时冒出来"（按时间表周期性触发）。
+
+**下一步**：
+
+1. 再停用任务：`Disable-ScheduledTask -TaskName "WpsUpdateTask_HP"`（并在 WPS 设置里把**自动更新关掉**，否则可能再被装回来）；
+2. 查节奏：`Get-ScheduledTaskInfo -TaskName "WpsUpdateTask_HP"` 看 `LastRunTime` / `NextRunTime`；`(Get-ScheduledTask -TaskName "WpsUpdateTask_HP").Triggers` 看触发方式；
+3. 下次弹窗点「显示更多详细信息」截图——那一步能看到程序路径，可确认是否 `wpscloudsvr.exe` 以及它是否带参数（如 `/install`）。
+
+**服务注册（指向已不存在的旧路径）仍不动**——先确认触发源再决定修它还是删它。
+
 ## 变更记录
 
 - 2026-12-10：建立。同日撤回「`wpscloudsvr` 是 UAC 根因」的旧结论；停用 `WpsUpdateTask_HP` 作为可逆的第一步，观察两天。
 - 2026-12-16：弹窗原文到手（WPS服务程序／Zhuhai Kingsoft）；确认为 `C:\WPS Office\...\office6\wpscloudsvr.exe`；发现服务注册指向已不存在的旧路径、且 12-15 仍有更新动作——上一版"自动更新器"假说部分失效，判断改见上。
+- 2026-12-16 下午：查到 `WpsUpdateTask_HP` 已从 Disabled 变回 **Ready**（与 12-15 那次更新吻合）；核对文件描述确认弹窗主体＝`wpscloudsvr.exe`；链路推断为"任务→更新程序→修云服务→UAC"，待「显示更多详细信息」截图确认。
