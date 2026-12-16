@@ -47,6 +47,35 @@ Enable-ScheduledTask -TaskName "WpsUpdateTask_HP"
 - **服务 `wpscloudsvr` 未动**：它现在是"已停止 + 手动"，且指向旧目录，不构成弹窗来源。此前设过"禁用"，后来被改回"手动"（推测是某次 WPS 更新重新注册）。若停用更新任务后它又被改回，说明另有 WPS 组件在动它，届时再查。
 - 待核（可选，一行）：`Test-Path "C:\Program Files (x86)\Kingsoft\office6\wpscloudsvr.exe"`——若为 False，那个服务是孤儿，可以直接忽略。
 
+## 六、2026-12-16：弹窗原文到手，判断要改
+
+**作者截图里的原文：** 用户帐户控制 →「WPS服务程序，提供账号登录、云存储等服务」→ 已验证的发布者 **Zhuhai Kingsoft Office Software Co., Ltd.** → 文件源：此计算机上的硬盘驱动器。
+
+**据此查到：**
+
+| 项 | 结果 |
+|---|---|
+| 弹窗那个程序是谁 | `C:\WPS Office\12.1.0.24657\office6\wpscloudsvr.exe`（版本 12,1,0,24657，文件描述 "WPS Office service program for service such as login and Cloud storage"，**与弹窗文字对得上**） |
+| 系统里注册的服务 | 仍指向 **旧目录** `C:\Program Files (x86)\Kingsoft\office6\wpscloudsvr.exe`——**该文件已不存在**（旧目录 0 项）；服务状态 Stopped、启动类型 Manual |
+| 停用任务之后有没有再动过 | **有**：`C:\WPS Office\12.1.0.24657\utility\install.ini` 于 **12-15 16:30** 被改，安装目录 12-15 16:56 更新过 |
+
+**修正上一版判断：**
+
+1. **弹窗程序已确认＝`wpscloudsvr.exe`（WPS 云服务程序）**，不再是"待查"。
+2. **它弹窗的原因**：WPS 要安装或修复云服务（要写服务注册、以管理员身份启动），这需要提权 → 弹 UAC。而现有服务注册指向**已不存在**的旧路径，属于坏注册，WPS 每次检查到都可能尝试重修——这能解释"反复"。
+3. **原「自动更新器」假说：已部分失效**——`WpsUpdateTask_HP` 已停用，但 12-15 仍有 `install.ini` 变动。要么那条任务被恢复/重建，要么 WPS 启动时自己会检查更新。**任务当前状态未核实**（沙箱列不出来，需作者窗口一行）。
+4. **旧结论「`wpscloudsvr` 是根因」的修正版**：以系统账户运行的服务不弹 UAC 这句仍然对；但**这个服务的安装/修复程序（`wpscloudsvr.exe`）会请求提权**——它才是弹窗主体。
+
+**下一步（一步一确认，都需管理员）：**
+
+1. 先核任务是否被恢复：`Get-ScheduledTask -TaskName "WpsUpdateTask_HP" | Select-Object TaskName,State`
+2. 关键事实还缺一个：**弹窗在什么时点出现**——开机后？打开 WPS 时？平时随机？这决定触发源。
+3. 若确认是 WPS 自己反复重修那个坏服务，可选处置（待作者定）：
+   - 在 WPS 设置里关闭云服务/账号登录；
+   - 把坏的服务注册改指到现有路径（`sc.exe config wpscloudsvr binPath= ...`）或删掉它（`sc.exe delete wpscloudsvr`）；
+   - 或者一次性点「是」让它修好，之后不再弹（代价：云服务常驻、以系统账户运行）。
+
 ## 变更记录
 
 - 2026-12-10：建立。同日撤回「`wpscloudsvr` 是 UAC 根因」的旧结论；停用 `WpsUpdateTask_HP` 作为可逆的第一步，观察两天。
+- 2026-12-16：弹窗原文到手（WPS服务程序／Zhuhai Kingsoft）；确认为 `C:\WPS Office\...\office6\wpscloudsvr.exe`；发现服务注册指向已不存在的旧路径、且 12-15 仍有更新动作——上一版"自动更新器"假说部分失效，判断改见上。
