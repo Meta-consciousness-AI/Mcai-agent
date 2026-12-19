@@ -2478,13 +2478,13 @@
       "slug": "meta-state-energy",
       "en": "Meta-state energy",
       "category": "元意识体系",
-      "definition": "宇宙中序生状态下的最基本的组成是以元态能量的状态存在。我们以前把还未分化为各种粒子的模糊状态描绘为“浑沌”，浑沌就是元态能量的一类。元态能量可以通过观测等机制成为我们已发现和未发现的各种粒子、各种元实体。",
+      "definition": "宇宙中序生状态下最基本的组成以元态能量的状态存在。我们以前把还未分化为各种粒子的模糊状态描绘为“浑沌”，浑沌就是元态能量的一类。元态能量可以通过观测等机制成为我们已发现和未发现的各种粒子、各种元实体。",
       "definition_type": "quote",
-      "editor_note": "",
-      "short_definition": "宇宙中序生状态下的最基本的组成是以元态能量的状态存在。",
+      "editor_note": "物质与意识不是两样东西，而是元态能量的两种状态——稳定的叫物质，离散的叫意识。",
+      "short_definition": "宇宙中序生状态下最基本的组成以元态能量的状态存在。",
       "aliases": [
         "浑沌",
-        "混沌能量"
+        "元能量"
       ],
       "tags": [],
       "kind": "core",
@@ -2607,7 +2607,7 @@
         "hundun (primordial chaos)",
         "chaotic energy"
       ],
-      "review_status": "unreviewed",
+      "review_status": "final",
       "library": "mcai",
       "license": ""
     },
