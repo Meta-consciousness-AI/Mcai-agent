@@ -3092,9 +3092,9 @@
       "slug": "meta-space-time",
       "en": "Meta-space-time",
       "category": "元意识体系",
-      "definition": "本体、本源所在的时空，是“绝对实在”所在的时空。比如元意识这个概念的本体就在元时空。元意识的本体是本源，在元时空不叫元意识，元意识只是我们认知元意识本体所涌现的一个文字表述。",
+      "definition": "本体、本源所在的时空，是“绝对实在”所在的时空。比如元意识这个概念的本体就在元时空。元意识的本体是本源的觉知面，在元时空不叫元意识，元意识只是我们认知元意识本体所涌现的一个文字表述。",
       "definition_type": "quote",
-      "editor_note": "",
+      "editor_note": "此「元时空」不是「元宇宙」那种虚拟空间，也不是物理学意义上的时间与空间；它是本体、本源所在的那一层时空，与「现象时空」相对——观测发生的那一刻，本体从元时空切换为现象时空的现象实体。",
       "short_definition": "本体、本源所在的时空，是“绝对实在”所在的时空。",
       "aliases": [],
       "tags": [],
@@ -3202,7 +3202,7 @@
         }
       ],
       "definition_en": "The space-time in which the Noumenon and the source reside — the space-time of \"absolute reality\". The Noumenon of the concept \"meta-consciousness\", for instance, is in meta-space-time. That Noumenon is the source; in meta-space-time it is not called meta-consciousness — meta-consciousness is merely a verbal expression that emerged when we cognized that Noumenon.",
-      "review_status": "unreviewed",
+      "review_status": "final",
       "library": "mcai",
       "license": ""
     },
