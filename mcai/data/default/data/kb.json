@@ -3622,14 +3622,14 @@
       "category": "元意识体系",
       "definition": "元域是我们认知元时空而产生的一个全新的认知体系，是有史以来人类第一次对元时空进行尝试性描述的理论模型。",
       "definition_type": "quote",
-      "editor_note": "",
+      "editor_note": "元域是现象实体，元域的本体不在现象时空，元域是个体元意识在元时空全面观测作用元实体的系统性产物，元域是全新的认知体系。",
       "short_definition": "元域是我们认知元时空而产生的一个全新的认知体系，是有史以来人类第一次对元时空进行尝试性描述的理论模型。",
       "aliases": [],
       "tags": [],
       "kind": "core",
       "parent": "",
       "parent_id": "",
-      "disambiguation": "",
+      "disambiguation": "此「元域」不是「元宇宙」那种虚拟空间；它是我们认知元时空而产生的一个认知体系（理论模型）——用来描述元时空的那一整套认知。",
       "status": "ok",
       "issues": [],
       "sources": [
@@ -3709,7 +3709,7 @@
         }
       ],
       "definition_en": "Meta-domain is a wholly new cognitive system produced when we cognize meta-space-time — the first theoretical model in human history that attempts to describe meta-space-time.",
-      "review_status": "unreviewed",
+      "review_status": "final",
       "library": "mcai",
       "license": ""
     },
