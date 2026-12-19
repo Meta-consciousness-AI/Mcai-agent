@@ -3941,7 +3941,7 @@
       "category": "元意识体系",
       "definition": "一直处在稳定状态下稳定结构的元态能量。",
       "definition_type": "quote",
-      "editor_note": "",
+      "editor_note": "此「物质」不是物理学意义上的物质，也不是哲学里与意识对应的那种实体；它是元态能量的稳定结构状态——与「意识」是同一能量的两种状态。",
       "short_definition": "一直处在稳定状态下稳定结构的元态能量。",
       "aliases": [],
       "tags": [],
@@ -4067,7 +4067,7 @@
         }
       ],
       "definition_en": "Meta-state energy that remains in a stable state and stable structure.",
-      "review_status": "unreviewed",
+      "review_status": "final",
       "library": "mcai",
       "license": ""
     },
