@@ -3214,7 +3214,7 @@
       "category": "元意识体系",
       "definition": "元态能量一直处在无形无相、无边无际的寂灭状态。在我们观测元时空的那一瞬间，这个世界就从元时空切换到了现象时空，我们瞬间就把元时空的各种元实体测创出各类现象实体。",
       "definition_type": "quote",
-      "editor_note": "",
+      "editor_note": "此「观测创造实在」说的是观测发生的那一瞬间，元时空的元实体被「测创」为现象实体。「测创」是学说原创表述：测与创在同一瞬间发生，不是先测出来再创。",
       "short_definition": "元态能量一直处在无形无相、无边无际的寂灭状态。在我们观测元时空的那一瞬间，这个世界就从元时空切换到了现象时空，我们瞬间就把元时空的各种元实体测创出各类现象实体。",
       "aliases": [
         "测创"
@@ -3223,7 +3223,7 @@
       "kind": "core",
       "parent": "",
       "parent_id": "",
-      "disambiguation": "它讨论的是实在如何从元时空切换到现象时空，不是量子测量问题。",
+      "disambiguation": "它讨论的是“绝对实在”如何从元时空切换到现象时空，不是量子测量问题。",
       "status": "ok",
       "issues": [],
       "sources": [
@@ -3368,7 +3368,7 @@
       "aliases_en": [
         "measure-and-create"
       ],
-      "review_status": "unreviewed",
+      "review_status": "final",
       "library": "mcai",
       "license": ""
     },
