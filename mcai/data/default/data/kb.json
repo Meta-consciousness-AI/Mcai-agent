@@ -3380,7 +3380,7 @@
       "category": "元意识体系",
       "definition": "元时空中的实在叫元实体，现象时空中的实在叫现象实体。元实体是绝对存在，在元时空以元态能量的形式存在。现象实体是观测创造之存在，在现象时空以实物的形式存在。",
       "definition_type": "quote",
-      "editor_note": "",
+      "editor_note": "元实体与现象实体是对应的关系，是同一存在的两个维度面——元实体是本体侧这个维度面，现象实体是测创显化维度面。",
       "short_definition": "元时空中的实在叫元实体，现象时空中的实在叫现象实体。",
       "aliases": [
         "元实体",
@@ -3390,7 +3390,7 @@
       "kind": "core",
       "parent": "",
       "parent_id": "",
-      "disambiguation": "",
+      "disambiguation": "「现象实体」不只是「实物」——概念、文字表述（如「元意识」这个词）也是现象实体；「实物」是现象时空中那些共识度高、重复有规律、比较稳定的一类。",
       "status": "ok",
       "issues": [],
       "sources": [
@@ -3532,7 +3532,7 @@
         "meta-entity",
         "phenomenal entity"
       ],
-      "review_status": "unreviewed",
+      "review_status": "final",
       "library": "mcai",
       "license": ""
     },
