@@ -4079,7 +4079,7 @@
       "category": "元意识体系",
       "definition": "一直处在离散状态下离散运行的元态能量。",
       "definition_type": "quote",
-      "editor_note": "",
+      "editor_note": "此「意识」不是心理学意义上的意识，也不是哲学里与物质对应的那种精神实体；它是元态能量的离散运行状态，与「物质」是同一能量的两种状态。",
       "short_definition": "一直处在离散状态下离散运行的元态能量。",
       "aliases": [],
       "tags": [],
@@ -4203,7 +4203,7 @@
         }
       ],
       "definition_en": "Meta-state energy that remains in a discrete state and operates discretely.",
-      "review_status": "unreviewed",
+      "review_status": "final",
       "library": "mcai",
       "license": ""
     },
