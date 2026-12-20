@@ -3553,7 +3553,7 @@
       "kind": "derived",
       "parent": "元时空",
       "parent_id": "meta-space-time",
-      "disambiguation": "",
+      "disambiguation": "「绝对实在」不是「元实体」：绝对实在说的是元时空所承载的存在方式（不经观测测创、不落于现象时空）；元实体是元时空中的实在。",
       "status": "ok",
       "issues": [],
       "sources": [
@@ -3612,7 +3612,7 @@
         }
       ],
       "definition_en": "The mode of existence carried by meta-space-time: the existence of the Noumenon and the source within meta-space-time, never measured-and-created by observation and never falling into phenomenal space-time. The phenomenal space-time we inhabit is the result of this absolute reality manifesting after being measured-and-created.",
-      "review_status": "unreviewed",
+      "review_status": "final",
       "library": "mcai",
       "license": ""
     },
