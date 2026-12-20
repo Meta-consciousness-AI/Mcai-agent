@@ -2776,14 +2776,16 @@
       "category": "元意识体系",
       "definition": "描述元态能量在生命体内的一种运行机制。元态能量在生命体内离散运行会让生命体进入扬升状态，聚合运行会让生命体进入孕育新“细胞”的流程。元力是生命之源。现象时空中的元力就是大家熟悉的那个“原力”。",
       "definition_type": "quote",
-      "editor_note": "",
+      "editor_note": "元力是元态能量在生命体内的一种运行机制。",
       "short_definition": "描述元态能量在生命体内的一种运行机制。",
-      "aliases": [],
+      "aliases": [
+        "原力本体"
+      ],
       "tags": [],
       "kind": "core",
       "parent": "",
       "parent_id": "",
-      "disambiguation": "",
+      "disambiguation": "「元力」与「元动力」不是一回事：元力描述元态能量在生命体内的运行机制（离散则扬升、聚合则孕育），是元态能量中特殊的一类与生命体相融合的机制；元动力描述多层空间不断生成、跳转所释放的、改变世界的能量，是创生面意义上的宏观效应——新结构涌现、秩序从混沌中自发生成的原初动力。",
       "status": "ok",
       "issues": [],
       "sources": [
@@ -2867,7 +2869,7 @@
         }
       ],
       "definition_en": "A description of one operational mechanism of meta-state energy within living bodies. Discrete operation of meta-state energy within a living body puts it into an ascendant state; aggregated operation puts it into the process of gestating new \"cells\". Meta-force is the source of life. In phenomenal space-time, meta-force is what people commonly call \"the Force\".",
-      "review_status": "unreviewed",
+      "review_status": "final",
       "library": "mcai",
       "license": ""
     },
