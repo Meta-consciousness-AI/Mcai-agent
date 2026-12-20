@@ -308,3 +308,11 @@ powershell -ExecutionPolicy Bypass -File deploy\push-gitee.ps1              # Gi
 - **GitHub 与注册表**：用已保存的 GitHub 登录凭据补推 main、推 `v0.5.1` 标签（→`0917a75`）并发布 Release（latest；`2026-12-20T14:28:26Z`）。`mcp-publisher` 不接受该 OAuth 凭据且作者无法完成设备登录，遂加 `.github/workflows/publish-mcp.yml`（`b2ea627`）以 GitHub OIDC 发布；手工触发 run **50638935845** 全绿，官方注册表实测 **0.5.1 `isLatest=true`**（共 21 条）。无新增凭据。
 - **待外部延迟回查**：22:45 读 Glama 仍 `latestRelease=0.4.3`（GitHub Release 已是 v0.5.1，等数小时至一天）；mcprush 脚本访问 403 未核。**不宣布 Glama 已跟到**。Zenodo 未发（只在 0.6.0），长页英文未按模块拆做，问答与关系仍 0.5.0 机译。
 - **证据与下一步**：详见 `docs/执行回执/2026-12-20-0.5.1-收口.md`；下一模块＝本体论模型第 23 条「本体」（等作者开口，届时处理 N09）；N10 到元子社会再处理。**不要重跑清理脚本、重复上传 PyPI／站点或重发注册表。**
+
+## 二十六、2026-12-20 22:55：`0001` 在 50% 主动完成压缩前落盘
+
+- 新 `0001` 在上下文约 50% 按《工作法-上下文压缩》完成六类事实＋三问落盘：`docs/执行回执/2026-12-20-新0001-压缩交接.md`。**先读第二十五节＋此节＋该交接文件**；不要等 70% 再压。
+- **22:55 时点**：版本 `0.5.1`；本地＝Gitee master＝GitHub main＝`002b0fa`（以 `ls-remote`／GitHub API 为准；本地 `origin/main` 跟踪引用是旧快照，`git status -sb` 的 ahead 数不作准）；工作树干净；tag `v0.5.1`→`0917a75`；计数 **65／130／263／152**，`review_status` **24 final＋41 unreviewed**，`definition_type` **17 editor／48 quote**，账本 **712 行**。
+- **已完成的不是半成品**：PyPI、站点 93 文件＋IndexNow、两个 MCP #024／#025、GitHub Release、官方注册表均已发布并核对；收口证明见 `docs/执行回执/2026-12-20-0.5.1-收口.md`。
+- **唯一待外部观察**：Glama（22:51 仍 0.4.3）／mcprush（脚本 403）等延迟后回查，不重发；**下一步＝待命，等作者安排新工作**；未获作者开口不启动本体论模型第 23 条。
+- 两条定时任务已取消（作者 12-20 晚），当前无 active 定时任务；不要自行重建。
