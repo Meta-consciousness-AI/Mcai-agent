@@ -2420,7 +2420,7 @@
       "slug": "meta-knowledge-society",
       "en": "Meta-knowledge society",
       "category": "元意识体系",
-      "definition": "以元知为核心底层规则构建的模拟社会形态，是下一代文明的基础制度体系模型。个体不再依赖劳动时间、体力付出与物质占有获取资源，而是通过持续输出独特的元知，获得社会资源匹配、价值回馈与权益分配，使认知产出成为社会协作的底层货币。",
+      "definition": "以元知为核心底层规则构建的模拟社会形态，是下一代文明的基础制度体系模型。个体不再依赖劳动时间、体力付出与物质占有获取资源，而是通过持续输出独特的元知，获得社会资源匹配、价值回馈与权益分配。这并非是要取消社会分工和产业协作，而是将认知产出确立为社会协作的底层货币。让认知创新、观测创造、思想沉淀成为社会运行的核心驱动力。",
       "definition_type": "quote",
       "editor_note": "",
       "short_definition": "以元知为核心底层规则构建的模拟社会形态，是下一代文明的基础制度体系模型。",
@@ -2468,7 +2468,7 @@
         }
       ],
       "definition_en": "A simulated social form built with meta-knowledge as its core underlying rule, and the basic institutional model of the next civilization. Individuals no longer obtain resources through labour time, physical effort or material possession, but through continuously outputting distinctive meta-knowledge in exchange for resource matching, value return and distribution of rights — making cognitive output the underlying currency of social collaboration.",
-      "review_status": "unreviewed",
+      "review_status": "final",
       "library": "mcai",
       "license": ""
     },
