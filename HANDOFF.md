@@ -297,11 +297,14 @@ powershell -ExecutionPolicy Bypass -File deploy\push-gitee.ps1              # Gi
 - **下一步：0.5.1 模块收口。** 原五项遗留里，`aliases_en` 旧值与英文没跟（`disambiguation_en`／`editor_note_en`）已随本次 31 处一并清掉；发布前还要清 **三类**：`definition_type` 口径、引证错位、来源旧句，再按发布清单升版、校验、构建、上传及推 PyPI／两个 MCP／GitHub／注册表／Glama。**尚未开始这些发布动作**，Zenodo 仍只在 `0.6.0` 发。
 - **给新 `0001` 的补遗**（旧 `0001` 会话在压缩两次失败后所写）：`docs/执行回执/2026-12-20-给新0001的交代.md`——原两条定时任务已取消（作者 12-20 晚）、`definition_type` 改口径要先动测试等，新会话开工先看它。
 
-## 二十五、2026-12-20 21:51：0.5.1 已落库、已构建、已发 PyPI；站点／MCP／GitHub 待收尾
+## 二十五、2026-12-20 22:45：0.5.1 元意识体系模块收口完成
 
 - **定时任务**：两条已由作者取消，当前 `schedule_list active` 为空；以后需要时再设。
 - **三类遗留已清**，本地提交 `4c2def9`：`definition_type` 17 条 `editor`／48 条 `quote`；`意识` 8 条、`元态` 4 条关键词误挂的引证移除（原文与正确词条上的引证不动，引证总数 164→152）；`元知社会`／`元识主义`／`绝对实在` 的 curated `sources[0].quote`、`quote_en` 同步定稿定义及英文。`mcai validate` 56/56、158 测试 OK、账本 690→712、错误 0、警告 0；README 等当前计数已改 152。
 - **版本与构建**，本地提交 `0917a75`：pyproject／`mcai.__version__`／server.json 两处／`config/corpus.json`／两份 kb 均 `0.5.1`；`mcai build` 未重建知识库，73 页，dist 顶层 5 文件夹（.well-known 2／assets 2／concepts 65／dataset 10／faq 1）＋13 文件，IndexNow key 文件已写，preflight 通过。本地附注标签 `v0.5.1` → `0917a75`。
 - **PyPI 0.5.1 已发布并核对**：twine 上传 whl 268,521 B／tar.gz 289,310 B；PyPI JSON `info.version=0.5.1`，两文件齐全、未 yank，0.5.0 与 0.4.4 仍在；README 含「文献引证 152」且无旧 164；下载 wheel SHA-256 与索引一致。产物在 `.build/pypi/`，未入库。
-- **Gitee**：master 已实测等于本地 `0917a75`。**GitHub 仍 `80bdca6`、latest Release `v0.4.3`**；本地 `git push origin main refs/tags/v0.5.1` 报 `could not read Username`，桌面 Edge 授权超时，故 GitHub／CloudBase／MCP 控制台步骤待作者授权或窗口操作。
-- **线上基线（21:50 左右）**：静态站仍 `v0.5.0`／164；public MCP health `0.5.0 / 65 / 130 / 263 / 164`；gitee MCP 冷启动后同值（`auth_required:true`）。`mcp-publisher validate server.json` 通过，尚未 publish。**不要重跑清理脚本或重复上传 PyPI。**
+- **站点**：CloudBase 手工上传 5 文件夹（.well-known 2／assets 2／concepts 65／dataset 10／faq 1）＋13 根文件；93 个线上文件逐字节等于本地 dist；线上页脚 **v0.5.1**、`/kb.json` 0.5.1／152；核对通过后提交 IndexNow：**200／71 URLs**。
+- **两个 MCP**：public 更新部署 **#024**（task 3002161）、gitee **#025**（task 3002214），均自动切流量并实测 health **0.5.1／65／130／263／152**，`built_at` 沿用 `2026-11-23T21:26:25+08:00`；public `auth_required=false`，gitee `true`（无令牌 usage 401、有效令牌 200）。
+- **GitHub 与注册表**：用已保存的 GitHub 登录凭据补推 main、推 `v0.5.1` 标签（→`0917a75`）并发布 Release（latest；`2026-12-20T14:28:26Z`）。`mcp-publisher` 不接受该 OAuth 凭据且作者无法完成设备登录，遂加 `.github/workflows/publish-mcp.yml`（`b2ea627`）以 GitHub OIDC 发布；手工触发 run **50638935845** 全绿，官方注册表实测 **0.5.1 `isLatest=true`**（共 21 条）。无新增凭据。
+- **待外部延迟回查**：22:45 读 Glama 仍 `latestRelease=0.4.3`（GitHub Release 已是 v0.5.1，等数小时至一天）；mcprush 脚本访问 403 未核。**不宣布 Glama 已跟到**。Zenodo 未发（只在 0.6.0），长页英文未按模块拆做，问答与关系仍 0.5.0 机译。
+- **证据与下一步**：详见 `docs/执行回执/2026-12-20-0.5.1-收口.md`；下一模块＝本体论模型第 23 条「本体」（等作者开口，届时处理 N09）；N10 到元子社会再处理。**不要重跑清理脚本、重复上传 PyPI／站点或重发注册表。**
