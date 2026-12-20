@@ -2890,7 +2890,7 @@
       "kind": "core",
       "parent": "",
       "parent_id": "",
-      "disambiguation": "它是学说中的意识连接通路，不是某种技术网络或协议。",
+      "disambiguation": "它是学说中的元意识连接通路，不是某种技术网络或协议。",
       "status": "ok",
       "issues": [],
       "sources": [
@@ -3006,7 +3006,7 @@
       "aliases_en": [
         "meta-consciousness network"
       ],
-      "review_status": "unreviewed",
+      "review_status": "final",
       "library": "mcai",
       "license": ""
     },
