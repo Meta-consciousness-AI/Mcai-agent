@@ -312,7 +312,7 @@ powershell -ExecutionPolicy Bypass -File deploy\push-gitee.ps1              # Gi
 ## 二十六、2026-12-20 22:55：`0001` 在 50% 主动完成压缩前落盘
 
 - 新 `0001` 在上下文约 50% 按《工作法-上下文压缩》完成六类事实＋三问落盘：`docs/执行回执/2026-12-20-新0001-压缩交接.md`。**先读第二十五节＋此节＋该交接文件**；不要等 70% 再压。
-- **22:55 时点**：版本 `0.5.1`；本地＝Gitee master＝GitHub main＝`002b0fa`（以 `ls-remote`／GitHub API 为准；本地 `origin/main` 跟踪引用是旧快照，`git status -sb` 的 ahead 数不作准）；工作树干净；tag `v0.5.1`→`0917a75`；计数 **65／130／263／152**，`review_status` **24 final＋41 unreviewed**，`definition_type` **17 editor／48 quote**，账本 **712 行**。
+- **22:55 时点**：版本 `0.5.1`；业务收口提交＝`002b0fa`，其后为落盘本压缩交接的纯文档后继（首个 `8ce8301`，随后仅修正这段自指 SHA，当前 HEAD 以 `git rev-parse HEAD`／`ls-remote` 为准）；本地＝Gitee master＝GitHub main，工作树干净；tag `v0.5.1`→`0917a75`；计数 **65／130／263／152**，`review_status` **24 final＋41 unreviewed**，`definition_type` **17 editor／48 quote**，账本 **712 行**。
 - **已完成的不是半成品**：PyPI、站点 93 文件＋IndexNow、两个 MCP #024／#025、GitHub Release、官方注册表均已发布并核对；收口证明见 `docs/执行回执/2026-12-20-0.5.1-收口.md`。
 - **唯一待外部观察**：Glama（22:51 仍 0.4.3）／mcprush（脚本 403）等延迟后回查，不重发；**下一步＝待命，等作者安排新工作**；未获作者开口不启动本体论模型第 23 条。
 - 两条定时任务已取消（作者 12-20 晚），当前无 active 定时任务；不要自行重建。
