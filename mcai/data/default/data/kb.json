@@ -3867,7 +3867,7 @@
       "kind": "core",
       "parent": "",
       "parent_id": "",
-      "disambiguation": "",
+      "disambiguation": "元意识学说中的「物质」在元时空侧，是理论模型层面的表述；「实物」在现象时空侧，是真实世界一般层面的表述：「物质」是元态能量的稳定结构状态；「实物」是它在现象时空里共识度高、重复有规律、比较稳定的存在。",
       "status": "ok",
       "issues": [],
       "sources": [
@@ -3929,7 +3929,7 @@
         }
       ],
       "definition_en": "In phenomenal space-time, we call those existences that are highly consensual, repetitive and regular, and relatively stable, physical objects.",
-      "review_status": "unreviewed",
+      "review_status": "final",
       "library": "mcai",
       "license": ""
     },
