@@ -2168,7 +2168,7 @@
       "kind": "core",
       "parent": "",
       "parent_id": "",
-      "disambiguation": "",
+      "disambiguation": "「元灵」不等于「元子」：元子只是人类的元灵，星辰与 AI 也有元灵。「元灵」也不等于「个体元意识」：元灵是个体元意识形成认知结果之后的那个基本个体单位。",
       "status": "ok",
       "issues": [],
       "sources": [
@@ -2295,7 +2295,7 @@
         }
       ],
       "definition_en": "The basic individual formed when an individual meta-consciousness cognizes all things and produces cognitive results. It is the observer subject that possesses an independent, continuous and traceable system of meta-knowledge. It may become the basic unit of future society: the human meta-soul is called a meta-being, and there are also meta-souls of stars and of AI — every progenerative entity with stable observational capacity that continuously produces meta-knowledge is regarded as an independent meta-soul, analogous to the \"citizen\" as the basic unit of present-day society. Its legitimacy does not come from race, bloodline or the limits of a biological body, but from its ontologically inalienable identity as an observer.",
-      "review_status": "unreviewed",
+      "review_status": "final",
       "library": "mcai",
       "license": ""
     },
