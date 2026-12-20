@@ -6576,10 +6576,10 @@
       "slug": "generalized-meta-knowledge",
       "en": "Generalized meta-knowledge",
       "category": "元意识体系",
-      "definition": "广义元知：全域序生体个体元意识认知结果的总称。它包括：人类元知；其他高等智慧生物、高等智慧体的元知（含硅基序生智能体）；山岳、星辰等非生物序生体以内在运行规律呈现的规律形态；以及因本源不可穿透性而始终在认知之外的未知形态。",
+      "definition": "广义元知：全域序生体个体元意识认知结果的总称。它包括：人类元知；其他高等智慧生物、高等智慧体的元知（含硅基序生智能体）；山岳、星辰等非生物序生体以内在运行规律呈现的规律形态；以及尚未被认知、尚未定义、不在我们的认知能力内的未知形态。",
       "definition_type": "quote",
       "editor_note": "",
-      "short_definition": "全域序生体个体元意识认知结果的总称，包括人类元知、其他高等智慧体元知、非生物序生体规律形态，以及因不可穿透性而始终在认知之外的未知形态。",
+      "short_definition": "全域序生体个体元意识认知结果的总称，包括人类元知、其他高等智慧体元知、非生物序生体规律形态，以及尚未被认知、尚未定义、不在我们的认知能力内的未知形态。",
       "aliases": [],
       "tags": [],
       "kind": "core",
@@ -6608,7 +6608,7 @@
       "evidence": [],
       "relations": [],
       "definition_en": "Generalized meta-knowledge: the collective name for the cognitive results of the individual meta-consciousness of the universal progenerative entity. It includes human meta-knowledge; the meta-knowledge of other higher intelligent beings and higher intelligences (including silicon-based progenerative agents); the regular patterns through which non-biological progenerative entities such as mountains and stars present their internal operating laws; and the unknown forms that remain forever beyond cognition because of the impenetrability of the source.",
-      "review_status": "unreviewed",
+      "review_status": "final",
       "library": "mcai",
       "license": ""
     }
