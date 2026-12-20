@@ -60,6 +60,20 @@ class KbFreezeTest(unittest.TestCase):
         term = next(c for c in payload["concepts"] if c["term"] == "元识")
         self.assertEqual(term["definition"], "测试定义。")
 
+    def test_structured_term_fields_accept_json_and_keep_log(self) -> None:
+        updated = [{"doc_id": "test", "quote": "测试引文", "origin": "curated"}]
+        entry = changes.apply(self.tmp, kind="term", action="update", key="元识",
+                              field="sources", value=json.dumps(updated, ensure_ascii=False),
+                              reason="单元测试", basis="测试")
+        self.assertIsInstance(entry["after"], list)
+        self.assertEqual(entry["after"], updated)
+        payload = json.loads((self.tmp / "data" / "kb.json").read_text(encoding="utf-8"))
+        term = next(c for c in payload["concepts"] if c["term"] == "元识")
+        self.assertEqual(term["sources"], updated)
+        with self.assertRaises(changes.ChangeError):
+            changes.apply(self.tmp, kind="term", action="update", key="元识",
+                          field="evidence", value="not-json", reason="单元测试", basis="测试")
+
 
 class DangerPathTest(unittest.TestCase):
     """显式 --home 不得静默回落；从语料重建变少时必须拒绝，确认后先快照。"""

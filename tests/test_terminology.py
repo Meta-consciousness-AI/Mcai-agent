@@ -65,9 +65,18 @@ class DefinitionLayeringTest(unittest.TestCase):
     def setUpClass(cls):
         cls.kb = load(ROOT)
 
-    def test_default_definition_type_is_quote(self):
-        for c in self.kb.concepts:
-            self.assertEqual(c.get("definition_type", "quote"), "quote")
+    def test_definition_type_tracks_editorial_text(self):
+        # 作者 2026-12-09 定：不再按「是否逐字引文」一刀切；
+        # 经编者整理的定义标 editor，原文未改的才是 quote。
+        editors = {
+            "元子社会的风险清单", "元子社会的刚性底线", "元子社会", "元子", "心识",
+            "元知社会", "元态能量", "元识主义", "元时空", "绝对实在",
+            "序生智能体", "意义互联网", "势差空间", "本体", "不可穿透性", "新有", "广义元知",
+        }
+        actual = {c["term"] for c in self.kb.concepts if c.get("definition_type") == "editor"}
+        self.assertEqual(actual, editors)
+        self.assertEqual(sum(c.get("definition_type") == "quote" for c in self.kb.concepts), 48)
+        self.assertEqual({c.get("definition_type") for c in self.kb.concepts}, {"quote", "editor"})
 
     def test_editor_note_allowed_but_not_a_copy(self):
         # editor_note 允许非空（作者 2026-12-09 启用），但不得是定义的复制。
@@ -75,6 +84,32 @@ class DefinitionLayeringTest(unittest.TestCase):
             note = (c.get("editor_note") or "").strip()
             if note:
                 self.assertNotEqual(note, (c.get("definition") or "").strip(), c.get("term"))
+
+
+class ModuleOneLeftoversTest(unittest.TestCase):
+    """0.5.1 收口：引证错位与来源旧句已清，不能再被重建或回归带回。"""
+
+    @classmethod
+    def setUpClass(cls):
+        cls.kb = load(ROOT)
+
+    def test_misattached_evidence_removed(self):
+        con = self.kb.by_term["意识"]
+        self.assertEqual(con.get("evidence"), [])
+        state = self.kb.by_term["元态"]
+        self.assertEqual(len(state.get("evidence") or []), 1)
+        self.assertEqual(state["evidence"][0].get("location"), "p16")
+        self.assertTrue(state["evidence"][0].get("quote", "").startswith("元态："))
+        self.assertEqual(sum(len(c.get("evidence") or []) for c in self.kb.concepts), 152)
+
+    def test_curated_source_quotes_match_current_definitions(self):
+        for term in ("元知社会", "元识主义", "绝对实在"):
+            c = self.kb.by_term[term]
+            source = c["sources"][0]
+            self.assertEqual(source.get("origin"), "curated", term)
+            self.assertEqual(source.get("quote"), c["definition"], term)
+            self.assertEqual(source.get("quote_en"), c["definition_en"], term)
+            self.assertEqual(c.get("definition_type"), "editor", term)
 
 
 class EnglishFieldsTest(unittest.TestCase):

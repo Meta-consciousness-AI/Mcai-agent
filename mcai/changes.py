@@ -25,10 +25,12 @@ ACTIONS = ("add", "update", "delete")
 
 # 这几类字段在库里是字符串列表；--value 传 JSON 数组或分隔字符串都可以。
 LIST_FIELDS = ("aliases", "aliases_en", "tags")
+# 这两类字段是对象列表，更新时整列换掉；--value 必须是 JSON 数组。
+STRUCT_FIELDS = ("sources", "evidence")
 
 
 def _coerce(field: str, value):
-    """把命令行给的字符串转成库里应有的类型（目前只有列表字段需要）。"""
+    """把命令行给的字符串转成库里应有的类型。"""
     if field in LIST_FIELDS and isinstance(value, str):
         text = value.strip()
         if text.startswith("["):
@@ -39,6 +41,14 @@ def _coerce(field: str, value):
             if isinstance(parsed, list):
                 return [str(x).strip() for x in parsed if str(x).strip()]
         return [p.strip() for p in re.split(r"[,，、;；]", text) if p.strip()]
+    if field in STRUCT_FIELDS and isinstance(value, str):
+        try:
+            parsed = json.loads(value)
+        except ValueError as exc:
+            raise ChangeError(f"{field} 必须是 JSON 数组，未落盘。") from exc
+        if not isinstance(parsed, list):
+            raise ChangeError(f"{field} 必须是 JSON 数组，未落盘。")
+        return parsed
     return value
 
 
@@ -156,12 +166,13 @@ def apply(root: str | Path, *, kind: str, action: str, key: str, field: str | No
                                   "definition_en", "editor_note_en",
                                   "disambiguation", "disambiguation_en",
                                   "aliases", "aliases_en", "review_status", "review_replaced_by",
-                                  "library", "license", "category", "en"):
+                                  "library", "license", "category", "en",
+                                  "definition_type", "sources", "evidence"):
                 raise ChangeError(
                     "术语可改字段：definition / short_definition / editor_note / "
                     "definition_en / editor_note_en / disambiguation / disambiguation_en / "
                     "aliases / aliases_en / review_status / review_replaced_by / library / license / "
-                    "category / en")
+                    "category / en / definition_type / sources / evidence")
             before, after = c.get(used_field), _coerce(used_field, value)
             c[used_field] = after
         elif action == "add":

@@ -43,6 +43,9 @@ mcai change --kind term --action update --key 元识 --value "……" --basis "�
 | `definition_en` | **英文定义** | 中文定义的译文，**以中文为准**；概念页在英文对照块内显示，并带固定声明句 |
 | `editor_note_en` | **英文编者释义** | `editor_note` 的译文，同一英文对照块 |
 | `disambiguation_en` | **英文辨析** | `disambiguation`（阶段性消歧句）的译文，同一英文对照块 |
+| `definition_type` | **定义性质** | `quote`＝原文未改；`editor`＝经编者整理（2026-12-20 口径） |
+| `sources` | **定义来源** | 对象列表；`curated` 来源的 `quote`／`quote_en` 随定稿同步，原文来源不动 |
+| `evidence` | **文献引证** | 对象列表；只保留真正论述该词条的引文，错位引证应移除 |
 | `category` | 分类 | |
 | `en` | 英文术语名 | 机译，非作者译 |
 
