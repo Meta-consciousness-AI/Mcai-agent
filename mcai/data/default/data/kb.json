@@ -3016,10 +3016,10 @@
       "slug": "meta-recognition-ism",
       "en": "Meta-recognitionism",
       "category": "元意识体系",
-      "definition": "当元识从个体经验上升为普遍共识后，公共认知在思想领域形成的意识形态模型：人类社会第一次脱离物质本位，以「心识」为锚点、心物共生，重构看待世界、理解存在、参与演化的底层认知范式。",
+      "definition": "当元识从个体经验上升为普遍共识的时候，这个公共认知可能发展成为思想领域的『元识主义』——这大概率是人类社会第一次脱离物质本位，形成以『心识』为锚点、心物共生的新意识形态模型，重构看待世界、理解存在、参与演化的底层认知范式。",
       "definition_type": "quote",
       "editor_note": "",
-      "short_definition": "当元识从个体经验上升为普遍共识后，公共认知在思想领域形成的意识形态模型：人类社会第一次脱离物质本位，以「心识」为锚点、心物共生，重构看待世界、理解存在、参与演化的底层认知范式。",
+      "short_definition": "当元识从个体经验上升为普遍共识的时候，这个公共认知可能发展成为思想领域的『元识主义』——这大概率是人类社会第一次脱离物质本位，形成以『心识』为锚点、心物共生的新意识形态模型，重构看待世界、理解存在、参与演化的底层认知范式。",
       "aliases": [],
       "tags": [],
       "kind": "core",
@@ -3084,7 +3084,7 @@
         }
       ],
       "definition_en": "When meta-recognition rises from individual experience into universal consensus, public cognition forms an ideological model in the realm of thought: for the first time human society moves away from a material standard, taking \"mind-consciousness\" as its anchor, mind and matter in symbiosis, and reconstructing the underlying cognitive paradigm through which we see the world, understand existence and take part in evolution.",
-      "review_status": "unreviewed",
+      "review_status": "final",
       "library": "mcai",
       "license": ""
     },
