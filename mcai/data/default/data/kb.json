@@ -2314,7 +2314,7 @@
       "kind": "core",
       "parent": "",
       "parent_id": "",
-      "disambiguation": "",
+      "disambiguation": "「元态」不是指「元态能量」：元态指的是元态能量的状态（元时空中至少有两种）；到了现象时空，华人把这至少两种元态叫作阴和阳。",
       "status": "ok",
       "issues": [],
       "sources": [
@@ -2410,7 +2410,7 @@
         }
       ],
       "definition_en": "Binary notation uses two different symbols, 0 and 1; 0 and 1 stand in a correspondence that could equally be yes and no, or being and non-being. We are able to cognize binary notation, or any two-term correspondence, in phenomenal space-time only because there is just one possible source: the meta-state energy of meta-space-time has at least two \"meta-states\". In phenomenal space-time, we Chinese define these at-least-two meta-states as yin and yang.",
-      "review_status": "unreviewed",
+      "review_status": "final",
       "library": "mcai",
       "license": ""
     },
